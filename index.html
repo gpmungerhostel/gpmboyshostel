@@ -417,6 +417,11 @@
           <small id="fsize-photo">50 KB – 200 KB allowed</small>
         </div>
       </div>
+      <!-- v42.0 camera buttons -->
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('photo', true)">📷 Take Photo</button>
+        <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('photo', false)">📁 Choose Photo</button>
+      </div>
       <input type="file" id="file-photo" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('photo',50,200)"/>
       <div class="err-msg hidden" id="err-photo"></div>
     </div>
@@ -508,6 +513,11 @@
       <div class="file-zone" id="zone-sig" onclick="document.getElementById('file-sig').click()">
         <div class="file-icon" id="icon-sig">✍️</div>
         <div class="file-info"><p id="fname-sig">Upload signature image</p><small id="fsize-sig">20–100 KB</small></div>
+      </div>
+      <!-- v42.0 camera buttons -->
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('sig', true)">📷 Take Photo</button>
+        <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('sig', false)">📁 Choose Photo</button>
       </div>
       <input type="file" id="file-sig" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('sig',20,100)"/>
       <div class="err-msg hidden" id="err-sig"></div>
@@ -953,6 +963,11 @@
             <div class="file-icon" id="icon-cs-photo">📷</div>
             <div class="file-info"><p id="fname-cs-photo">Click to upload new photo</p><small>50–200 KB</small></div>
           </div>
+          <!-- v42.0 camera buttons -->
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('cs-photo', true)">📷 Take Photo</button>
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('cs-photo', false)">📁 Choose Photo</button>
+          </div>
           <input type="file" id="file-cs-photo" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('cs-photo',50,200)"/>
         </div>
         <div class="field">
@@ -960,6 +975,11 @@
           <div class="file-zone" id="zone-cs-sig" onclick="document.getElementById('file-cs-sig').click()">
             <div class="file-icon" id="icon-cs-sig">✍️</div>
             <div class="file-info"><p id="fname-cs-sig">Click to upload new signature</p><small>20–100 KB</small></div>
+          </div>
+          <!-- v42.0 camera buttons -->
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('cs-sig', true)">📷 Take Photo</button>
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('cs-sig', false)">📁 Choose Photo</button>
           </div>
           <input type="file" id="file-cs-sig" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('cs-sig',20,100)"/>
         </div>
@@ -1035,7 +1055,7 @@
         </button>
         <button class="tab-btn" onclick="wrTab('unlock')">🔓 Unlock Account</button>
         <button class="tab-btn" onclick="wrTab('datesettings')">📅 Date Windows</button>
-        <button class="tab-btn" onclick="wrTab('reports')">📊 Reports</button>        <button class="tab-btn" onclick="wrTab('messages')" id="wr-tab-btn-messages">✉️ Messages</button>
+        <button class="tab-btn" onclick="wrTab('reports')">📊 Reports</button>        <button class="tab-btn" onclick="wrTab('attcomp')" id="wr-tab-btn-attcomp">📊 Attendance Compliance</button>        <button class="tab-btn" onclick="wrTab('messages')" id="wr-tab-btn-messages">✉️ Messages</button>
         <button class="tab-btn" onclick="wrTab('notices')" id="wr-tab-btn-notices">📢 Notices</button>
 
         <button class="tab-btn" onclick="wrTab('editstudent')" id="wr-tab-btn-editstudent">✏️ Edit Student</button>
@@ -1062,7 +1082,7 @@
         <div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
           <div style="position:relative;flex:1;min-width:200px;max-width:380px">
             <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:14px;pointer-events:none">🔍</span>
-            <input id="wr-students-search" type="text" placeholder="Search by name or roll number…"
+            <input id="wr-students-search" type="text" placeholder="Search by name, roll no., or room no.…"
               style="width:100%;padding:9px 12px 9px 34px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:var(--transition)"
               oninput="wrFilterStudents()" onfocus="this.style.borderColor='var(--navy-mid)'" onblur="this.style.borderColor='var(--gray-200)'"/>
           </div>
@@ -1735,13 +1755,364 @@
           </div>
         </div>
 
-        <!-- ── REPORT 2: LEAVE LOG ────────────────────────────────────────── -->
+        <!-- ── REPORT 3: DEBARMENT REGISTER ──────────────────────────────── -->
+        <div style="border:1.5px solid #f5c6c6;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#7a1a1a,#a02828);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">🚫</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">Report 2 — Debarment Register</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">All debarred students · debarment period · reason · status</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" style="background:#fff;color:#7a1a1a;border-color:#fff;font-weight:600" onclick="generateDebarReport('xlsx')">⬇ Download .xlsx</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="generateDebarReport('pdf')">🖨 Print / PDF</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#fff5f5">
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">🔍 Filters</div>
+              <div class="form-row" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>Roll No. / Name</label>
+                  <input type="text" id="rpt3-filter-roll" placeholder="Search…" oninput="renderDebarReport()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Semester / Session</label>
+                  <input type="text" id="rpt3-filter-sem" placeholder="e.g. Odd 2026 or Even 2027" oninput="renderDebarReport()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Debar Status</label>
+                  <select id="rpt3-filter-status" onchange="renderDebarReport()">
+                    <option value="all">All Records</option>
+                    <option value="active">Active Only</option>
+                    <option value="lifted">Lifted Only</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
+                  <button class="btn btn-sm btn-secondary" onclick="clearRpt3Filters()" style="width:100%">✕ Clear</button>
+                </div>
+              </div>
+              <span id="rpt3-count" style="font-size:12px;color:var(--gray-600)"></span>
+            </div>
+            <div id="rpt3-table-wrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff">
+              <div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Load Report</strong> to fetch latest data.</div>
+            </div>
+            <div id="rpt3-summary" style="margin-top:12px;display:none">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Records</div>
+                  <div id="rpt3-sum-total" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Active Debars</div>
+                  <div id="rpt3-sum-active" style="font-size:20px;font-weight:700;color:var(--danger)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Lifted</div>
+                  <div id="rpt3-sum-lifted" style="font-size:20px;font-weight:700;color:var(--success)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Fee Waivers</div>
+                  <div id="rpt3-sum-waived" style="font-size:20px;font-weight:700;color:var(--warning)">—</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn btn-sm" style="background:#7a1a1a;color:#fff;border-color:#7a1a1a" onclick="loadDebarReport()" id="btn-load-rpt3">🔄 Load / Refresh Report</button>
+              <span id="rpt3-load-status" style="font-size:12px;margin-left:10px"></span>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ── REPORT 4: FINES REGISTER ─────────────────────────────────── -->
+        <div style="border:1.5px solid #ffe0b2;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#7a4000,#b35a00);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">💰</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">Report 3 — Student Fines Register</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">All imposed fines · payment status · revocations · office orders</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" style="background:#fff;color:#7a4000;border-color:#fff;font-weight:600" onclick="generateFinesReport('xlsx')">⬇ Download .xlsx</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="generateFinesReport('pdf')">🖨 Print / PDF</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#fff8f0">
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">🔍 Filters</div>
+              <div class="form-row" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>Roll No. / Name</label>
+                  <input type="text" id="rpt4-filter-roll" placeholder="Search…" oninput="renderFinesReport()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Fine Category</label>
+                  <select id="rpt4-filter-category" onchange="renderFinesReport()">
+                    <option value="">All Categories</option>
+                    <option>Discipline violation</option>
+                    <option>Late return</option>
+                    <option>Late fine</option>
+                    <option>Damage to property</option>
+                    <option>Noise complaint</option>
+                    <option>Ragging</option>
+                    <option>Unauthorized absence</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Payment Status</label>
+                  <select id="rpt4-filter-status" onchange="renderFinesReport()">
+                    <option value="">All</option>
+                    <option value="outstanding">Outstanding</option>
+                    <option value="paid">Paid &amp; Verified</option>
+                    <option value="pending">Payment Pending Verification</option>
+                    <option value="revoked">Revoked</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
+                  <button class="btn btn-sm btn-secondary" onclick="clearRpt4Filters()" style="width:100%">✕ Clear</button>
+                </div>
+              </div>
+              <span id="rpt4-count" style="font-size:12px;color:var(--gray-600)"></span>
+            </div>
+            <div id="rpt4-table-wrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff">
+              <div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Load Report</strong> to fetch latest data.</div>
+            </div>
+            <div id="rpt4-summary" style="margin-top:12px;display:none">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Fines</div>
+                  <div id="rpt4-sum-total" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Amount Imposed</div>
+                  <div id="rpt4-sum-imposed" style="font-size:20px;font-weight:700;color:var(--danger)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Collected (Verified)</div>
+                  <div id="rpt4-sum-collected" style="font-size:20px;font-weight:700;color:var(--success)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Outstanding</div>
+                  <div id="rpt4-sum-outstanding" style="font-size:20px;font-weight:700;color:var(--warning)">—</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn btn-sm" style="background:#7a4000;color:#fff;border-color:#7a4000" onclick="loadFinesReport()" id="btn-load-rpt4">🔄 Load / Refresh Report</button>
+              <span id="rpt4-load-status" style="font-size:12px;margin-left:10px"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── REPORT 5: ALUMNI LIST ──────────────────────────────────────── -->
+        <div style="border:1.5px solid #d4c8f0;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#3a1a7c,#5c3aaa);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">🎓</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">Report 4 — Alumni Students List</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Students who have vacated the hostel · No Dues · session history</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" style="background:#fff;color:#3a1a7c;border-color:#fff;font-weight:600" onclick="generateAlumniReport('xlsx')">⬇ Download .xlsx</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="generateAlumniReport('pdf')">🖨 Print / PDF</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f5f0ff">
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">🔍 Filters</div>
+              <div class="form-row" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>Roll No. / Name</label>
+                  <input type="text" id="rpt5-filter-roll" placeholder="Search…" oninput="renderAlumniReport()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Hostel Block</label>
+                  <input type="text" id="rpt5-filter-hostel" placeholder="e.g. Block A" oninput="renderAlumniReport()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>No Dues Status</label>
+                  <select id="rpt5-filter-nodues" onchange="renderAlumniReport()">
+                    <option value="">All</option>
+                    <option value="issued">No Dues Issued</option>
+                    <option value="not_issued">Not Yet Issued</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
+                  <button class="btn btn-sm btn-secondary" onclick="clearRpt5Filters()" style="width:100%">✕ Clear</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <label style="font-size:12px;color:var(--gray-600)">Sort by:</label>
+                <select id="rpt5-sort" style="font-size:12px;padding:4px 8px" onchange="renderAlumniReport()">
+                  <option value="name">Name</option>
+                  <option value="roll">Roll No.</option>
+                  <option value="vacated">Vacated Date</option>
+                </select>
+                <span id="rpt5-count" style="font-size:12px;color:var(--gray-600);margin-left:auto"></span>
+              </div>
+            </div>
+            <div id="rpt5-table-wrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff">
+              <div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Load Report</strong> to fetch latest data.</div>
+            </div>
+            <div id="rpt5-summary" style="margin-top:12px;display:none">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Alumni</div>
+                  <div id="rpt5-sum-total" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
+                </div>
+                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">No Dues Issued</div>
+                  <div id="rpt5-sum-nodues" style="font-size:20px;font-weight:700;color:var(--success)">—</div>
+                </div>
+                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Pending No Dues</div>
+                  <div id="rpt5-sum-pending" style="font-size:20px;font-weight:700;color:var(--warning)">—</div>
+                </div>
+                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Caution Money Refunded</div>
+                  <div id="rpt5-sum-caution" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn btn-sm" style="background:#3a1a7c;color:#fff;border-color:#3a1a7c" onclick="loadAlumniReport()" id="btn-load-rpt5">🔄 Load / Refresh Report</button>
+              <span id="rpt5-load-status" style="font-size:12px;margin-left:10px"></span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end wr-tab-reports -->
+
+      <!-- ── ATTENDANCE COMPLIANCE TAB (v42.0) ─────────────────────────────── -->
+      <div id="wr-tab-attcomp" class="hidden">
+        <div class="alert alert-info" style="font-size:12.5px;margin-bottom:14px">
+          📊 <strong>Attendance Compliance</strong> — match biometric attendance (.dat) with
+          approved leave to compile a monthly report. Holiday settings, compliance report,
+          and the Student Leave Log (moved here from Reports) all live in this tab.
+        </div>
+
+        <!-- ── SUB A: HOLIDAY SETTINGS ────────────────────────────────────── -->
+        <div style="border:1.5px solid #b8d4e3;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#0f2744,#1a3a5c);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">📅</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">A. Holiday Settings</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Institute holidays — any date (including Sunday) can be a holiday</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f4f8fb">
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div class="form-row" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>From <span class="req">*</span></label>
+                  <input type="date" id="ac-hol-start"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>To <span class="req">*</span></label>
+                  <input type="date" id="ac-hol-end"/>
+                </div>
+                <div class="field" style="margin-bottom:0;flex:2">
+                  <label>Description</label>
+                  <input type="text" id="ac-hol-desc" placeholder="e.g. Republic Day / Diwali / Exam Day"/>
+                </div>
+                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
+                  <button class="btn btn-primary" style="width:100%" onclick="AttComp.addHoliday()">➕ Add Holiday</button>
+                </div>
+              </div>
+              <div id="ac-hol-msg" style="font-size:12px;margin-top:6px"></div>
+            </div>
+            <div id="ac-hol-list" style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);max-height:240px;overflow-y:auto">
+              <div style="padding:18px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Refresh</strong> to load holidays.</div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn btn-sm btn-secondary" onclick="AttComp.loadHolidays()">🔄 Refresh Holiday List</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SUB B: ATTENDANCE COMPLIANCE REPORT ────────────────────────── -->
         <div style="border:1.5px solid #d4edda;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
           <div style="background:linear-gradient(135deg,#1a6b3c,#2d8a57);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
             <div style="display:flex;align-items:center;gap:10px">
               <span style="font-size:22px">📋</span>
               <div>
-                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">Report 2 — Student Leave Log Report</div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">B. Attendance Compliance Report</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Upload biometric .dat file(s) → pick a date window → generate compiled report</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f4fff7">
+            <!-- Step 1: upload + month -->
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">Step 1 — Upload .dat file(s) & pick date window</div>
+              <div class="form-row" style="margin-bottom:10px">
+                <div class="field" style="margin-bottom:0">
+                  <label>Biometric .dat file(s) <span class="req">*</span></label>
+                  <input type="file" id="ac-dat-files" accept=".dat,.txt" multiple style="font-size:12px" onchange="AttComp.listSelectedFiles()"/>
+                  <div id="ac-files-list" style="font-size:12px;color:var(--gray-600);margin-top:6px"></div>
+                  <div style="font-size:11px;color:var(--gray-500);margin-top:4px">Select all device exports for the month together (multi-device supported).</div>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>From <span class="req">*</span></label>
+                  <input type="date" id="ac-from"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>To <span class="req">*</span></label>
+                  <input type="date" id="ac-to"/>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="AttComp.generate()" id="ac-gen-btn">🔄 Parse & Generate Report</button>
+                <span id="ac-gen-status" style="font-size:12px;align-self:center"></span>
+              </div>
+            </div>
+
+            <!-- Step 2: per-file load summary -->
+            <div id="ac-files-summary" style="display:none;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:8px">Step 2 — Per-file load summary</div>
+              <div id="ac-files-table" style="overflow-x:auto"></div>
+            </div>
+
+            <!-- Step 3: preview table -->
+            <div id="ac-preview-wrap" style="display:none">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600)">Step 3 — Compiled Compliance Report</div>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-sm" style="background:#1a6b3c;color:#fff;border-color:#1a6b3c" onclick="AttComp.exportXlsx()">⬇ Download .xlsx</button>
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#1a6b3c;border-color:#1a6b3c" onclick="AttComp.exportPdf()">🖨 Download PDF</button>
+                </div>
+              </div>
+              <div id="ac-period-banner" style="background:#eef7ef;border:1.5px solid #1a6b3c;border-radius:var(--radius-md);padding:10px 14px;margin-bottom:10px"></div>
+              <div id="ac-preview-table" style="overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff"></div>
+              <div id="ac-notreg-wrap" style="display:none;margin-top:12px">
+                <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:6px">⚠ Students Not Registered in Biometric (no punches found in uploaded files)</div>
+                <div id="ac-notreg-list" style="font-size:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-sm);padding:10px 12px"></div>
+              </div>
+              <div id="ac-unmatched-wrap" style="display:none;margin-top:12px">
+                <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:6px">⚠ Unmatched PINs (not in student database)</div>
+                <div id="ac-unmatched-list" style="font-size:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-sm);padding:10px 12px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SUB C: LEAVE LOG (moved from Reports tab) ──────────────────── -->
+        <div style="border:1.5px solid #d4edda;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#1a6b3c,#2d8a57);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">📋</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">C. Student Leave Log Report</div>
                 <div style="font-size:11px;color:rgba(255,255,255,.65)">Session-wise leave history · status · excessive leave flags</div>
               </div>
             </div>
@@ -1836,242 +2207,8 @@
             </div>
           </div>
         </div>
+      </div><!-- end wr-tab-attcomp -->
 
-        <!-- ── REPORT 3: DEBARMENT REGISTER ──────────────────────────────── -->
-        <div style="border:1.5px solid #f5c6c6;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
-          <div style="background:linear-gradient(135deg,#7a1a1a,#a02828);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:22px">🚫</span>
-              <div>
-                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">Report 3 — Debarment Register</div>
-                <div style="font-size:11px;color:rgba(255,255,255,.65)">All debarred students · debarment period · reason · status</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-sm" style="background:#fff;color:#7a1a1a;border-color:#fff;font-weight:600" onclick="generateDebarReport('xlsx')">⬇ Download .xlsx</button>
-              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="generateDebarReport('pdf')">🖨 Print / PDF</button>
-            </div>
-          </div>
-          <div style="padding:16px 20px;background:#fff5f5">
-            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">🔍 Filters</div>
-              <div class="form-row" style="margin-bottom:8px">
-                <div class="field" style="margin-bottom:0">
-                  <label>Roll No. / Name</label>
-                  <input type="text" id="rpt3-filter-roll" placeholder="Search…" oninput="renderDebarReport()"/>
-                </div>
-                <div class="field" style="margin-bottom:0">
-                  <label>Semester / Session</label>
-                  <input type="text" id="rpt3-filter-sem" placeholder="e.g. Odd 2026 or Even 2027" oninput="renderDebarReport()"/>
-                </div>
-                <div class="field" style="margin-bottom:0">
-                  <label>Debar Status</label>
-                  <select id="rpt3-filter-status" onchange="renderDebarReport()">
-                    <option value="all">All Records</option>
-                    <option value="active">Active Only</option>
-                    <option value="lifted">Lifted Only</option>
-                  </select>
-                </div>
-                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
-                  <button class="btn btn-sm btn-secondary" onclick="clearRpt3Filters()" style="width:100%">✕ Clear</button>
-                </div>
-              </div>
-              <span id="rpt3-count" style="font-size:12px;color:var(--gray-600)"></span>
-            </div>
-            <div id="rpt3-table-wrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff">
-              <div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Load Report</strong> to fetch latest data.</div>
-            </div>
-            <div id="rpt3-summary" style="margin-top:12px;display:none">
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Records</div>
-                  <div id="rpt3-sum-total" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
-                </div>
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Active Debars</div>
-                  <div id="rpt3-sum-active" style="font-size:20px;font-weight:700;color:var(--danger)">—</div>
-                </div>
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Lifted</div>
-                  <div id="rpt3-sum-lifted" style="font-size:20px;font-weight:700;color:var(--success)">—</div>
-                </div>
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Fee Waivers</div>
-                  <div id="rpt3-sum-waived" style="font-size:20px;font-weight:700;color:var(--warning)">—</div>
-                </div>
-              </div>
-            </div>
-            <div style="margin-top:12px">
-              <button class="btn btn-sm" style="background:#7a1a1a;color:#fff;border-color:#7a1a1a" onclick="loadDebarReport()" id="btn-load-rpt3">🔄 Load / Refresh Report</button>
-              <span id="rpt3-load-status" style="font-size:12px;margin-left:10px"></span>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- ── REPORT 4: FINES REGISTER ─────────────────────────────────── -->
-        <div style="border:1.5px solid #ffe0b2;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
-          <div style="background:linear-gradient(135deg,#7a4000,#b35a00);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:22px">💰</span>
-              <div>
-                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">Report 4 — Student Fines Register</div>
-                <div style="font-size:11px;color:rgba(255,255,255,.65)">All imposed fines · payment status · revocations · office orders</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-sm" style="background:#fff;color:#7a4000;border-color:#fff;font-weight:600" onclick="generateFinesReport('xlsx')">⬇ Download .xlsx</button>
-              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="generateFinesReport('pdf')">🖨 Print / PDF</button>
-            </div>
-          </div>
-          <div style="padding:16px 20px;background:#fff8f0">
-            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">🔍 Filters</div>
-              <div class="form-row" style="margin-bottom:8px">
-                <div class="field" style="margin-bottom:0">
-                  <label>Roll No. / Name</label>
-                  <input type="text" id="rpt4-filter-roll" placeholder="Search…" oninput="renderFinesReport()"/>
-                </div>
-                <div class="field" style="margin-bottom:0">
-                  <label>Fine Category</label>
-                  <select id="rpt4-filter-category" onchange="renderFinesReport()">
-                    <option value="">All Categories</option>
-                    <option>Discipline violation</option>
-                    <option>Late return</option>
-                    <option>Late fine</option>
-                    <option>Damage to property</option>
-                    <option>Noise complaint</option>
-                    <option>Ragging</option>
-                    <option>Unauthorized absence</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div class="field" style="margin-bottom:0">
-                  <label>Payment Status</label>
-                  <select id="rpt4-filter-status" onchange="renderFinesReport()">
-                    <option value="">All</option>
-                    <option value="outstanding">Outstanding</option>
-                    <option value="paid">Paid &amp; Verified</option>
-                    <option value="pending">Payment Pending Verification</option>
-                    <option value="revoked">Revoked</option>
-                  </select>
-                </div>
-                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
-                  <button class="btn btn-sm btn-secondary" onclick="clearRpt4Filters()" style="width:100%">✕ Clear</button>
-                </div>
-              </div>
-              <span id="rpt4-count" style="font-size:12px;color:var(--gray-600)"></span>
-            </div>
-            <div id="rpt4-table-wrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff">
-              <div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Load Report</strong> to fetch latest data.</div>
-            </div>
-            <div id="rpt4-summary" style="margin-top:12px;display:none">
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Fines</div>
-                  <div id="rpt4-sum-total" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
-                </div>
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Amount Imposed</div>
-                  <div id="rpt4-sum-imposed" style="font-size:20px;font-weight:700;color:var(--danger)">—</div>
-                </div>
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Collected (Verified)</div>
-                  <div id="rpt4-sum-collected" style="font-size:20px;font-weight:700;color:var(--success)">—</div>
-                </div>
-                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Outstanding</div>
-                  <div id="rpt4-sum-outstanding" style="font-size:20px;font-weight:700;color:var(--warning)">—</div>
-                </div>
-              </div>
-            </div>
-            <div style="margin-top:12px">
-              <button class="btn btn-sm" style="background:#7a4000;color:#fff;border-color:#7a4000" onclick="loadFinesReport()" id="btn-load-rpt4">🔄 Load / Refresh Report</button>
-              <span id="rpt4-load-status" style="font-size:12px;margin-left:10px"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- ── REPORT 5: ALUMNI LIST ──────────────────────────────────────── -->
-        <div style="border:1.5px solid #d4c8f0;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
-          <div style="background:linear-gradient(135deg,#3a1a7c,#5c3aaa);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px">
-              <span style="font-size:22px">🎓</span>
-              <div>
-                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">Report 5 — Alumni Students List</div>
-                <div style="font-size:11px;color:rgba(255,255,255,.65)">Students who have vacated the hostel · No Dues · session history</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-sm" style="background:#fff;color:#3a1a7c;border-color:#fff;font-weight:600" onclick="generateAlumniReport('xlsx')">⬇ Download .xlsx</button>
-              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="generateAlumniReport('pdf')">🖨 Print / PDF</button>
-            </div>
-          </div>
-          <div style="padding:16px 20px;background:#f5f0ff">
-            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">🔍 Filters</div>
-              <div class="form-row" style="margin-bottom:8px">
-                <div class="field" style="margin-bottom:0">
-                  <label>Roll No. / Name</label>
-                  <input type="text" id="rpt5-filter-roll" placeholder="Search…" oninput="renderAlumniReport()"/>
-                </div>
-                <div class="field" style="margin-bottom:0">
-                  <label>Hostel Block</label>
-                  <input type="text" id="rpt5-filter-hostel" placeholder="e.g. Block A" oninput="renderAlumniReport()"/>
-                </div>
-                <div class="field" style="margin-bottom:0">
-                  <label>No Dues Status</label>
-                  <select id="rpt5-filter-nodues" onchange="renderAlumniReport()">
-                    <option value="">All</option>
-                    <option value="issued">No Dues Issued</option>
-                    <option value="not_issued">Not Yet Issued</option>
-                  </select>
-                </div>
-                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
-                  <button class="btn btn-sm btn-secondary" onclick="clearRpt5Filters()" style="width:100%">✕ Clear</button>
-                </div>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center">
-                <label style="font-size:12px;color:var(--gray-600)">Sort by:</label>
-                <select id="rpt5-sort" style="font-size:12px;padding:4px 8px" onchange="renderAlumniReport()">
-                  <option value="name">Name</option>
-                  <option value="roll">Roll No.</option>
-                  <option value="vacated">Vacated Date</option>
-                </select>
-                <span id="rpt5-count" style="font-size:12px;color:var(--gray-600);margin-left:auto"></span>
-              </div>
-            </div>
-            <div id="rpt5-table-wrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff">
-              <div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Load Report</strong> to fetch latest data.</div>
-            </div>
-            <div id="rpt5-summary" style="margin-top:12px;display:none">
-              <div style="display:flex;gap:10px;flex-wrap:wrap">
-                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Alumni</div>
-                  <div id="rpt5-sum-total" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
-                </div>
-                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">No Dues Issued</div>
-                  <div id="rpt5-sum-nodues" style="font-size:20px;font-weight:700;color:var(--success)">—</div>
-                </div>
-                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Pending No Dues</div>
-                  <div id="rpt5-sum-pending" style="font-size:20px;font-weight:700;color:var(--warning)">—</div>
-                </div>
-                <div style="flex:1;min-width:130px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
-                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Caution Money Refunded</div>
-                  <div id="rpt5-sum-caution" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
-                </div>
-              </div>
-            </div>
-            <div style="margin-top:12px">
-              <button class="btn btn-sm" style="background:#3a1a7c;color:#fff;border-color:#3a1a7c" onclick="loadAlumniReport()" id="btn-load-rpt5">🔄 Load / Refresh Report</button>
-              <span id="rpt5-load-status" style="font-size:12px;margin-left:10px"></span>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- end wr-tab-reports -->
 
       <!-- Debar Students Tab -->      <!-- Messages Tab (v25.5) -->
       <div id="wr-tab-messages" class="hidden">
@@ -2549,6 +2686,7 @@
         </button>        <button class="tab-btn" onclick="admTab('messages')" id="adm-tab-btn-messages">✉️ Messages</button>
 
         <button class="tab-btn" onclick="admTab('nodues')">No Dues Pre-Check</button>
+        <button class="tab-btn" onclick="admTab('attcomp')" id="adm-tab-btn-attcomp">📊 Attendance Compliance</button>
       </div>
 
       <!-- ── PAYMENT VERIFICATION TAB ── -->
@@ -2743,6 +2881,11 @@
                     <div class="file-icon" id="icon-adm-insp-photo-room" style="width:40px;height:40px;font-size:18px">📷</div>
                     <div class="file-info"><p id="fname-adm-insp-photo-room" style="font-size:12px">Upload damage photo</p><small>20–500 KB</small></div>
                   </div>
+                  <!-- v42.0 camera buttons -->
+                  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-room', true)">📷 Take Photo</button>
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-room', false)">📁 Choose Photo</button>
+                  </div>
                   <input type="file" id="file-adm-insp-photo-room" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('adm-insp-photo-room',20,500)"/>
                   <div class="err-msg hidden" id="err-adm-insp-photo-room"></div>
                 </div>
@@ -2775,6 +2918,11 @@
                   <div class="file-zone" id="zone-adm-insp-photo-bed" onclick="document.getElementById('file-adm-insp-photo-bed').click()" style="padding:10px 12px">
                     <div class="file-icon" id="icon-adm-insp-photo-bed" style="width:40px;height:40px;font-size:18px">📷</div>
                     <div class="file-info"><p id="fname-adm-insp-photo-bed" style="font-size:12px">Upload damage photo</p><small>20–500 KB</small></div>
+                  </div>
+                  <!-- v42.0 camera buttons -->
+                  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-bed', true)">📷 Take Photo</button>
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-bed', false)">📁 Choose Photo</button>
                   </div>
                   <input type="file" id="file-adm-insp-photo-bed" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('adm-insp-photo-bed',20,500)"/>
                   <div class="err-msg hidden" id="err-adm-insp-photo-bed"></div>
@@ -2809,6 +2957,11 @@
                     <div class="file-icon" id="icon-adm-insp-photo-chair" style="width:40px;height:40px;font-size:18px">📷</div>
                     <div class="file-info"><p id="fname-adm-insp-photo-chair" style="font-size:12px">Upload damage photo</p><small>20–500 KB</small></div>
                   </div>
+                  <!-- v42.0 camera buttons -->
+                  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-chair', true)">📷 Take Photo</button>
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-chair', false)">📁 Choose Photo</button>
+                  </div>
                   <input type="file" id="file-adm-insp-photo-chair" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('adm-insp-photo-chair',20,500)"/>
                   <div class="err-msg hidden" id="err-adm-insp-photo-chair"></div>
                 </div>
@@ -2841,6 +2994,11 @@
                   <div class="file-zone" id="zone-adm-insp-photo-table" onclick="document.getElementById('file-adm-insp-photo-table').click()" style="padding:10px 12px">
                     <div class="file-icon" id="icon-adm-insp-photo-table" style="width:40px;height:40px;font-size:18px">📷</div>
                     <div class="file-info"><p id="fname-adm-insp-photo-table" style="font-size:12px">Upload damage photo</p><small>20–500 KB</small></div>
+                  </div>
+                  <!-- v42.0 camera buttons -->
+                  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-table', true)">📷 Take Photo</button>
+                    <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('adm-insp-photo-table', false)">📁 Choose Photo</button>
                   </div>
                   <input type="file" id="file-adm-insp-photo-table" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('adm-insp-photo-table',20,500)"/>
                   <div class="err-msg hidden" id="err-adm-insp-photo-table"></div>
@@ -2921,6 +3079,226 @@
     </div>
   </div>
 
+
+      <!-- ── ATTENDANCE COMPLIANCE TAB (v42.0) ─────────────────────────────── -->
+      <div id="adm-tab-attcomp" class="hidden">
+        <div class="alert alert-info" style="font-size:12.5px;margin-bottom:14px">
+          📊 <strong>Attendance Compliance</strong> (admin) — same as the warden view: match biometric
+          attendance (.dat) with approved leave to compile a monthly report. Holiday settings,
+          compliance report, and the Student Leave Log all live in this tab.
+        </div>
+
+        <!-- ── SUB A: HOLIDAY SETTINGS ────────────────────────────────────── -->
+        <div style="border:1.5px solid #b8d4e3;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#0f2744,#1a3a5c);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">📅</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">A. Holiday Settings</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Institute holidays — any date (including Sunday) can be a holiday</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f4f8fb">
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div class="form-row" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>From <span class="req">*</span></label>
+                  <input type="date" id="ac-hol-start"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>To <span class="req">*</span></label>
+                  <input type="date" id="ac-hol-end"/>
+                </div>
+                <div class="field" style="margin-bottom:0;flex:2">
+                  <label>Description</label>
+                  <input type="text" id="ac-hol-desc" placeholder="e.g. Republic Day / Diwali / Exam Day"/>
+                </div>
+                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
+                  <button class="btn btn-primary" style="width:100%" onclick="AttComp.addHoliday()">➕ Add Holiday</button>
+                </div>
+              </div>
+              <div id="ac-hol-msg" style="font-size:12px;margin-top:6px"></div>
+            </div>
+            <div id="ac-hol-list" style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);max-height:240px;overflow-y:auto">
+              <div style="padding:18px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Refresh</strong> to load holidays.</div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn btn-sm btn-secondary" onclick="AttComp.loadHolidays()">🔄 Refresh Holiday List</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SUB B: ATTENDANCE COMPLIANCE REPORT ────────────────────────── -->
+        <div style="border:1.5px solid #d4edda;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#1a6b3c,#2d8a57);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">📋</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">B. Attendance Compliance Report</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Upload biometric .dat file(s) → pick a date window → generate compiled report</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f4fff7">
+            <!-- Step 1: upload + month -->
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">Step 1 — Upload .dat file(s) & pick date window</div>
+              <div class="form-row" style="margin-bottom:10px">
+                <div class="field" style="margin-bottom:0">
+                  <label>Biometric .dat file(s) <span class="req">*</span></label>
+                  <input type="file" id="ac-dat-files" accept=".dat,.txt" multiple style="font-size:12px" onchange="AttComp.listSelectedFiles()"/>
+                  <div id="ac-files-list" style="font-size:12px;color:var(--gray-600);margin-top:6px"></div>
+                  <div style="font-size:11px;color:var(--gray-500);margin-top:4px">Select all device exports for the month together (multi-device supported).</div>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>From <span class="req">*</span></label>
+                  <input type="date" id="ac-from"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>To <span class="req">*</span></label>
+                  <input type="date" id="ac-to"/>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="AttComp.generate()" id="ac-gen-btn">🔄 Parse & Generate Report</button>
+                <span id="ac-gen-status" style="font-size:12px;align-self:center"></span>
+              </div>
+            </div>
+
+            <!-- Step 2: per-file load summary -->
+            <div id="ac-files-summary" style="display:none;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:8px">Step 2 — Per-file load summary</div>
+              <div id="ac-files-table" style="overflow-x:auto"></div>
+            </div>
+
+            <!-- Step 3: preview table -->
+            <div id="ac-preview-wrap" style="display:none">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600)">Step 3 — Compiled Compliance Report</div>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-sm" style="background:#1a6b3c;color:#fff;border-color:#1a6b3c" onclick="AttComp.exportXlsx()">⬇ Download .xlsx</button>
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#1a6b3c;border-color:#1a6b3c" onclick="AttComp.exportPdf()">🖨 Download PDF</button>
+                </div>
+              </div>
+              <div id="ac-period-banner" style="background:#eef7ef;border:1.5px solid #1a6b3c;border-radius:var(--radius-md);padding:10px 14px;margin-bottom:10px"></div>
+              <div id="ac-preview-table" style="overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff"></div>
+              <div id="ac-notreg-wrap" style="display:none;margin-top:12px">
+                <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:6px">⚠ Students Not Registered in Biometric (no punches found in uploaded files)</div>
+                <div id="ac-notreg-list" style="font-size:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-sm);padding:10px 12px"></div>
+              </div>
+              <div id="ac-unmatched-wrap" style="display:none;margin-top:12px">
+                <div style="font-size:12px;font-weight:700;color:var(--warning);margin-bottom:6px">⚠ Unmatched PINs (not in student database)</div>
+                <div id="ac-unmatched-list" style="font-size:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-sm);padding:10px 12px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SUB C: LEAVE LOG (moved from Reports tab) ──────────────────── -->
+        <div style="border:1.5px solid #d4edda;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#1a6b3c,#2d8a57);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">📋</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">C. Student Leave Log Report</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Session-wise leave history · status · excessive leave flags</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" style="background:#fff;color:#1a6b3c;border-color:#fff;font-weight:600" onclick="generateLeaveReport('xlsx')">⬇ Download .xlsx</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="generateLeaveReport('pdf')">🖨 Print / PDF</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f4fff7">
+            <!-- Session selector + filters -->
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">🔍 Filters</div>
+              <div class="form-row" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>Session / Semester <span class="req">*</span></label>
+                  <input type="text" id="rpt2-filter-session" placeholder="e.g. Odd 2026 (or leave blank for all)" oninput="renderLeaveTable()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Hostel Block</label>
+                  <input type="text" id="rpt2-filter-hostel" placeholder="e.g. Block A" oninput="renderLeaveTable()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Roll No. / Name</label>
+                  <input type="text" id="rpt2-filter-roll" placeholder="Search…" oninput="renderLeaveTable()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Leave Status</label>
+                  <select id="rpt2-filter-status" onchange="renderLeaveTable()">
+                    <option value="">All</option>
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:0">
+                  <label>Date Range — From</label>
+                  <input type="date" id="rpt2-filter-from" onchange="renderLeaveTable()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Date Range — To</label>
+                  <input type="date" id="rpt2-filter-to" onchange="renderLeaveTable()"/>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label>Excessive Leave Threshold (days)</label>
+                  <input type="number" id="rpt2-excess-threshold" value="10" min="1" style="width:100%" oninput="renderLeaveTable()"/>
+                </div>
+                <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end">
+                  <button class="btn btn-sm btn-secondary" onclick="clearRpt2Filters()" style="width:100%">✕ Clear Filters</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <label style="font-size:12px;color:var(--gray-600)">Sort by:</label>
+                <select id="rpt2-sort" style="font-size:12px;padding:4px 8px" onchange="renderLeaveTable()">
+                  <option value="roll">Roll No.</option>
+                  <option value="name">Student Name</option>
+                  <option value="room">Room No.</option>
+                  <option value="days">No. of Days ↓</option>
+                </select>
+                <span id="rpt2-count" style="font-size:12px;color:var(--gray-600);margin-left:auto"></span>
+              </div>
+            </div>
+            <!-- Table -->
+            <div id="rpt2-table-wrap" style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff">
+              <div style="padding:24px;text-align:center;color:var(--gray-400);font-size:13px">Click <strong>Load Report</strong> to fetch latest data.</div>
+            </div>
+            <!-- Summary -->
+            <div id="rpt2-summary" style="margin-top:12px;display:none">
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Leave Records</div>
+                  <div id="rpt2-sum-total" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Total Leave Days</div>
+                  <div id="rpt2-sum-days" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">Avg Days / Student</div>
+                  <div id="rpt2-sum-avg" style="font-size:20px;font-weight:700;color:var(--navy)">—</div>
+                </div>
+                <div style="flex:1;min-width:120px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;text-align:center">
+                  <div style="font-size:11px;color:var(--gray-600);text-transform:uppercase;letter-spacing:.3px">⚠ Excessive Leave</div>
+                  <div id="rpt2-sum-excess" style="font-size:20px;font-weight:700;color:var(--danger)">—</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <button class="btn btn-sm" style="background:#1a6b3c;color:#fff;border-color:#1a6b3c" onclick="loadLeaveReport()" id="btn-load-rpt2">🔄 Load / Refresh Report</button>
+              <span id="rpt2-load-status" style="font-size:12px;margin-left:10px"></span>
+            </div>
+          </div>
+        </div>
+      </div><!-- end adm-tab-attcomp -->
+
+
 </section>
 
 </main>
@@ -2941,7 +3319,7 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbzq_QiZK6mqc1S5Z4WNCS_c
 // ─── BACKEND VERSION CHECK ──────────────────────────────────────────────────
 // Fetches the backend version on page load and displays a small status banner
 // on the Download Provisional Letter page. Helps verify the deployment is current.
-const EXPECTED_BACKEND_VERSION = 'v38.15';
+const EXPECTED_BACKEND_VERSION = 'v42.0';
 // v38.0: API key for Layer 1 security. This key is stored in the Config sheet as
 // "api_secret". It's visible in the HTML source (unavoidable in a client-side app),
 // but it stops URL-only attackers who don't have the key. Layer 2 (session tokens)
@@ -3770,16 +4148,173 @@ async function callBackend(action, data={}) {
 // ══════════════════════════════════════════════════════════
 // FILE HANDLING
 // ══════════════════════════════════════════════════════════
-function handleFile(key, minKB, maxKB) {
+
+// ── v42.0: CLIENT-SIDE IMAGE COMPRESSION ──────────────────────────
+// Phone cameras produce 3–12 MB JPEGs, far over our upload limits
+// (photo 200KB, signature/receipt 100KB, damage photo 500KB). Instead of
+// raising the limits, we compress IN THE BROWSER before the size check.
+//
+// Goal (per user spec): land the file AS CLOSE AS POSSIBLE to (maxKB - 10KB)
+// — i.e. use the HIGHEST JPEG quality that still fits AND grow the
+// dimension to use more of the budget when the source is simple (e.g. a
+// signature compresses so well that high quality leaves it tiny). We never
+// want an over-compressed tiny file.
+//
+// Algorithm (3 phases):
+//   target = maxKB - 10  (hard ceiling)
+//   starting long-edge dimension from maxKB:
+//     maxKB <= 100  -> 1100 px   (signature, receipt)
+//     maxKB <= 200  -> 1280 px   (passport photo)
+//     maxKB  > 200  -> 1600 px   (damage photos — keep detail)
+//
+//   PHASE 1 (pick highest quality at startDim): try JPEG quality in
+//     descending order [0.92, 0.85, 0.78, 0.70, 0.62, 0.55, 0.45]; the first
+//     one whose blob <= target is the best (highest quality that fits).
+//
+//   PHASE 2 (grow to fill budget): if the Phase 1 result is using < 70% of
+//     the target budget, the source is simple and high quality leaves it
+//     tiny — so grow the dimension at quality 0.92 (up to the source's
+//     native resolution) and re-encode. Keep the largest dimension whose
+//     output is still <= target. This spends the leftover budget on
+//     RESOLUTION, not quality, so the result is crisp and near the ceiling.
+//
+//   PHASE 3 (shrink to fit): if Phase 1 found nothing under target (very
+//     dense source), shrink maxDim in 200 px steps down to a 400 px floor
+//     and retry the quality ladder.
+//
+// Returns a new File (always JPEG) sized to sit just under the ceiling.
+// EXIF orientation is handled via createImageBitmap({imageOrientation:
+// 'from-image'}) where supported; falls back to a plain Image() otherwise.
+// Undecodable sources (e.g. HEIC on Android) return the original file so
+// handleFile's MIME check can reject it with a clear message.
+function compressImage(file, opts) {
+  const minKB = opts.minKB || 0;
+  const maxKB = opts.maxKB || 200;
+  const targetKB = maxKB - 10;                 // hard ceiling we aim just under
+
+  const startDim = maxKB <= 100 ? 1100 : (maxKB <= 200 ? 1280 : 1600);
+  const QUAL_LADDER = [0.92, 0.85, 0.78, 0.70, 0.62, 0.55, 0.45];
+  const GROW_FACTORS = [1.3, 1.6, 2.0];         // try larger dims to fill budget
+
+  return new Promise(async (resolve) => {
+    // ── decode (orientation-aware where possible) ──
+    let bitmap = null;
+    try {
+      if ('createImageBitmap' in window) {
+        bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      }
+    } catch(e) { bitmap = null; }
+    if(!bitmap) {
+      try {
+        const img = await new Promise((res, rej) => {
+          const i = new Image();
+          i.onload = () => res(i);
+          i.onerror = rej;
+          i.src = URL.createObjectURL(file);
+        });
+        bitmap = img;
+      } catch(e) {
+        // Can't decode (e.g. HEIC) — return original, let MIME check handle it.
+        resolve(file); return;
+      }
+    }
+    const srcW = bitmap.width, srcH = bitmap.height;
+    if(!srcW || !srcH) { resolve(file); return; }
+    const nativeMax = Math.max(srcW, srcH);
+
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if(!ctx) { resolve(file); return; }
+
+    // Helper: encode at a given long-edge dim + quality, return {blob, kb} or null.
+    async function encodeAt(dim, q) {
+      const scale = Math.min(1, dim / nativeMax);
+      canvas.width  = Math.round(srcW * scale);
+      canvas.height = Math.round(srcH * scale);
+      ctx.fillStyle = '#fff';                 // white bg for transparent PNGs
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', q));
+      if(!blob) return null;
+      return { blob, kb: blob.size / 1024, dim, q, w: canvas.width, h: canvas.height };
+    }
+
+    let best = null;  // {blob, kb, dim, q, w, h}
+
+    // ── PHASE 1: highest quality at startDim that fits ──
+    for(const q of QUAL_LADDER) {
+      const r = await encodeAt(startDim, q);
+      if(r && r.kb <= targetKB) { best = r; break; }
+    }
+
+    // ── PHASE 3 (if Phase 1 found nothing): shrink dimension, retry ladder ──
+    if(!best) {
+      let d = startDim;
+      while(!best && d > 400) {
+        d -= 200;
+        for(const q of QUAL_LADDER) {
+          const r = await encodeAt(d, q);
+          if(r && r.kb <= targetKB) { best = r; break; }
+        }
+      }
+      // last resort: smallest dim, lowest quality
+      if(!best) {
+        const r = await encodeAt(400, 0.45);
+        if(r) best = r;
+      }
+    }
+
+    // ── PHASE 2 (if best is using < 70% of budget): grow dimension at q0.92 ──
+    // to spend leftover budget on RESOLUTION (keeps result near ceiling, not tiny).
+    if(best && best.kb < targetKB * 0.70) {
+      for(const f of GROW_FACTORS) {
+        const gd = Math.min(Math.round(startDim * f), nativeMax);
+        if(gd <= best.dim) continue;
+        const r = await encodeAt(gd, 0.92);
+        if(!r) continue;
+        if(r.kb <= targetKB) {
+          if(r.kb > best.kb) best = r;   // bigger + still fits -> better
+        } else {
+          break;                         // larger dim overshoots -> stop growing
+        }
+      }
+    }
+
+    if(bitmap.close) try { bitmap.close(); } catch(e){}
+    if(!best) { resolve(file); return; }
+
+    resolve(new File([best.blob],
+      (file.name||'upload').replace(/\.(png|jpg|jpeg|heic|webp)$/i,'') + '.jpg',
+      { type:'image/jpeg', lastModified: Date.now() }));
+  });
+}
+
+async function handleFile(key, minKB, maxKB) {
   const input = document.getElementById('file-'+key);
   const zone  = document.getElementById('zone-'+key);
   const icon  = document.getElementById('icon-'+key);
   const fname = document.getElementById('fname-'+key);
   const fsize = document.getElementById('fsize-'+key);
   const errEl = document.getElementById('err-'+key);
+  const statusEl = document.getElementById('fsize-'+key); // reuse the small hint line
 
-  const file = input.files[0];
-  if(!file) return;
+  const rawFile = input.files[0];
+  if(!rawFile) return;
+
+  let file = rawFile;
+  let origKB = rawFile.size / 1024;
+
+  // v42.0: compress BEFORE the size check. If the source is an image we can
+  // decode, this brings it just under (maxKB - 10). Non-decodable (HEIC etc.)
+  // falls through to the MIME/size checks below unchanged.
+  let compressed = false;
+  if(origKB > (maxKB - 10)) {
+    if(statusEl) statusEl.textContent = 'Compressing…';
+    try {
+      const out = await compressImage(rawFile, { minKB, maxKB });
+      if(out && out.size && out.size < rawFile.size) { file = out; compressed = true; }
+    } catch(e) { /* compression failed — fall back to original */ }
+  }
   const kb = file.size / 1024;
 
   let err = null;
@@ -3798,6 +4333,7 @@ function handleFile(key, minKB, maxKB) {
   //   3. If file.type is empty (common on Android), check the file extension
   //   4. If still can't determine, ACCEPT the file — let the backend handle it.
   //      Better to try uploading than to block the student from submitting.
+  // v42.0: compressed output is always image/jpeg, so this check passes cleanly.
   const ACCEPTED_MIMES = ['image/jpeg','image/jpg','image/pjpeg','image/png'];
   let isImage = ACCEPTED_MIMES.includes(file.type);
   if(!isImage && !file.type) {
@@ -3816,6 +4352,7 @@ function handleFile(key, minKB, maxKB) {
   if(err) {
     showErr(key, err);
     if(zone) zone.classList.add('error-zone');
+    if(statusEl) statusEl.textContent = compressed ? (kb.toFixed(1)+' KB — still over limit, please retake at lower resolution') : (minKB+'–'+maxKB+' KB allowed');
     return;
   }
   if(errEl) { errEl.textContent=''; errEl.classList.add('hidden'); }
@@ -3841,7 +4378,31 @@ function handleFile(key, minKB, maxKB) {
   }
 
   if(fname) fname.textContent = file.name;
-  if(fsize) fsize.textContent = kb.toFixed(1)+' KB';
+  // v42.0: show original→compressed size so the user understands why their big
+  // camera photo was accepted.
+  if(fsize) fsize.textContent = compressed
+    ? (origKB.toFixed(0)+' KB → '+kb.toFixed(1)+' KB ✓')
+    : (kb.toFixed(1)+' KB');
+}
+
+// v42.0: Open the file input for `key` in either CAMERA mode (mobile rear
+// camera via capture="environment") or GALLERY mode (normal picker).
+// On desktop the capture attribute is ignored, so both modes just open the
+// file picker — harmless. We toggle the attribute on the existing <input>
+// (rather than cloning it) so the single onchange="handleFile(...)" binding
+// keeps working for both modes.
+function triggerUpload(key, useCamera) {
+  const input = document.getElementById('file-' + key);
+  if(!input) return;
+  if(useCamera) input.setAttribute('capture', 'environment');
+  else input.removeAttribute('capture');
+  // Reset value so re-picking the same file re-fires onchange (some browsers
+  // don't fire onchange if the chosen file is identical to the last).
+  input.value = '';
+  input.click();
+  // Stop the click that opened this from also bubbling to the zone's own
+  // onclick (which would open the picker a second time).
+  if(window.event && window.event.stopPropagation) window.event.stopPropagation();
 }
 
 // ══════════════════════════════════════════════════════════
@@ -6261,6 +6822,11 @@ function renderPaymentActions(s) {
             <div class="file-icon" id="icon-cp-img">🧾</div>
             <div class="file-info"><p id="fname-cp-img">Click to upload receipt image</p><small>JPEG or PNG · 20–100 KB</small></div>
           </div>
+          <!-- v42.0 camera buttons -->
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('cp-img', true)">📷 Take Photo</button>
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('cp-img', false)">📁 Choose Photo</button>
+          </div>
           <input type="file" id="file-cp-img" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('cp-img',20,100)"/>
           <div class="err-msg hidden" id="err-cp-img"></div>
         </div>
@@ -8242,9 +8808,12 @@ function wrFilterStudents() {
 
   const q = (document.getElementById('wr-students-search')?.value||'').toLowerCase().trim();
 
+  // v42.0: search also matches room no. — typing a room number lists every
+  // student residing in that room (hostelInfo.roomNo).
   const matchFn = s => !q ||
     s.name.toLowerCase().includes(q) ||
-    s.rollFull.toLowerCase().includes(q);
+    s.rollFull.toLowerCase().includes(q) ||
+    String((s.hostelInfo && s.hostelInfo.roomNo) || '').toLowerCase().includes(q);
 
   const active = wrStudents.filter(s => s.status !== 'alumni' && matchFn(s));
   const alumni = wrStudents.filter(s => s.status === 'alumni'  && matchFn(s));
@@ -8339,7 +8908,7 @@ function wrTab(name) {
   // Actual HTML button order (verified):
   //   applications, students, fines, leaves, nodues, letters, grievances,
   //   unlock, datesettings, reports, messages, notices, debar
-  const TAB_ORDER = ['applications','students','fines','leaves','nodues','letters','grievances','unlock','datesettings','reports','messages','notices','editstudent','alumni','debar'];
+  const TAB_ORDER = ['applications','students','fines','leaves','nodues','letters','grievances','unlock','datesettings','reports','attcomp','messages','notices','editstudent','alumni','debar'];
   TAB_ORDER.forEach(t=>{
     const el = document.getElementById('wr-tab-'+t);
     if(el) el.classList.toggle('hidden', t!==name);
@@ -8366,6 +8935,7 @@ function wrTab(name) {
   else if(name==='letters') renderWardenLetters();
   else if(name==='datesettings') loadDateWindows();
   else if(name==='reports') { /* data loaded on demand via Load buttons — Report 3 shares getDebars cache */ }
+  else if(name==='attcomp') { AttComp.onTabEnter(); }
   else if(name==='notices') { loadWardenNotices(); }
   else if(name==='messages') { loadWardenSentMessages(); }
   else if(name==='editstudent') { _wrEditReset(); }
@@ -12047,12 +12617,12 @@ function admRenderStats() {
 }
 
 function admTab(name) {
-  ['payments','allotment','unlock','leaves','grievances','messages','nodues'].forEach(t=>{
+  ['payments','allotment','unlock','leaves','grievances','messages','nodues','attcomp'].forEach(t=>{
     const el = document.getElementById('adm-tab-'+t);
     if(el) el.classList.toggle('hidden', t!==name);
   });
   document.querySelectorAll('#adm-dashboard .tab-btn').forEach((b,i)=>{
-    b.classList.toggle('active', ['payments','allotment','unlock','leaves','grievances','messages','nodues'][i]===name);
+    b.classList.toggle('active', ['payments','allotment','unlock','leaves','grievances','messages','nodues','attcomp'][i]===name);
   });
   if(name==='payments') admRenderPayList();
   else if(name==='allotment') admRenderAllStudents();
@@ -12072,6 +12642,7 @@ function admTab(name) {
     const previewEl = document.getElementById('adm-unlock-student-preview');
     if(previewEl) previewEl.innerHTML = '';
   }
+  else if(name==='attcomp') { AttComp.onTabEnter(); }
   else if(name==='nodues') {
     document.getElementById('adm-nd-result').classList.add('hidden');
     // Reset all inspection radios to OK
@@ -13035,7 +13606,7 @@ function admRenderAllStudents() {
     <div style="margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
       <div style="position:relative;flex:1;min-width:200px;max-width:380px">
         <span style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:14px;pointer-events:none">🔍</span>
-        <input id="adm-allot-search" type="text" placeholder="Search by name or roll number…"
+        <input id="adm-allot-search" type="text" placeholder="Search by name, roll no., or room no.…"
           style="width:100%;padding:9px 12px 9px 34px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:var(--transition)"
           oninput="admFilterAllStudents()" onfocus="this.style.borderColor='var(--navy-mid)'" onblur="this.style.borderColor='var(--gray-200)'"/>
       </div>
@@ -13055,9 +13626,12 @@ function admFilterAllStudents() {
   const allActive = admStudents.filter(s => s.status !== 'alumni');
   const allAlumni = admStudents.filter(s => s.status === 'alumni');
 
+  // v42.0: search also matches room no. — typing a room number lists every
+  // student residing in that room (hostelInfo.roomNo).
   const matchFn = s => !q ||
     s.name.toLowerCase().includes(q) ||
-    s.rollFull.toLowerCase().includes(q);
+    s.rollFull.toLowerCase().includes(q) ||
+    String((s.hostelInfo && s.hostelInfo.roomNo) || '').toLowerCase().includes(q);
 
   const active = allActive.filter(matchFn);
   const alumni = allAlumni.filter(matchFn);
@@ -15110,6 +15684,11 @@ function quickDebarFromPanel() {
         <div class="file-icon" id="icon-resubmit-img">🧾</div>
         <div class="file-info"><p id="fname-resubmit-img">Upload corrected receipt image</p><small>20–100 KB</small></div>
       </div>
+      <!-- v42.0 camera buttons -->
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('resubmit-img', true)">📷 Take Photo</button>
+        <button type="button" class="btn btn-sm btn-secondary" style="flex:1;min-width:120px" onclick="triggerUpload('resubmit-img', false)">📁 Choose Photo</button>
+      </div>
       <input type="file" id="file-resubmit-img" accept="image/jpeg,image/png" class="hidden" onchange="handleFile('resubmit-img',20,100)"/>
       <div class="err-msg hidden" id="err-resubmit-img"></div>
     </div>
@@ -16312,6 +16891,628 @@ function _printReport(tableWrapperId, title, session, hostel, genDate) {
 
 // v25.5: Load notices on page load
 loadHomeNotices();
+</script>
+
+<script>
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// v42.0: ATTENDANCE COMPLIANCE — AttComp namespace
+// ─────────────────────────────────────────────────────────────────────────────
+// Tab feature for BOTH warden and admin (shared code). Three sub-sections:
+//   A. Holiday Settings   — CRUD on the backend Holidays sheet
+//   B. Compliance Report  — parse multi-file .dat, merge, count Present/Absent/
+//                            Leave/AWP per student for a chosen month, export
+//   C. Leave Log          — moved from the Reports tab (uses existing
+//                            loadLeaveReport/renderLeaveTable/generateLeaveReport)
+//
+// Present rule (locked): a student is Present for a working day iff they have
+// >=1 MORNING punch (06:00–11:00) AND >=1 EVENING punch (19:00–22:30) on that
+// date. check-in vs check-out (the inout field) is ignored. Multiple .dat
+// files from multiple biometric devices are merged and deduped by (PIN, date)
+// before the AM/PM split. Working days = every date in the chosen window
+// (Sunday IS a working day — this is a hostel) minus the Holidays sheet. PINs
+// PINs appendix (never silently dropped).
+
+const AttComp = (function() {
+  const MOR_START = 6.0,  MOR_END  = 11.0;       // 06:00–11:00 (decimal hours)
+  const EVE_START = 19.0, EVE_END  = 22.5;       // 19:00–22:30
+  // Branch code -> short name (per spec)
+  const BRANCH = {15:'CE',18:'CSE',20:'EE',21:'EC',25:'ME',48:'FTS'};
+
+  // In-memory state (rebuilt on each Generate)
+  let _holidays = [];        // [{date,description}]
+  let _students = [];        // from getAllStudents (rollFull, name)
+  let _leaves = [];          // from getWardenLeaves (approved only used)
+  let _punches = [];         // merged punches: {pin, date:'YYYY-MM-DD', hm:decimal}
+  let _fileSummary = [];     // per-file parse stats for UI
+  let _unmatched = [];       // PINs that didn't resolve to a student
+  let _report = [];          // compiled per-student rows (biometric-registered)
+  let _notRegistered = [];   // students with zero punches — separate appendix
+  let _periodLabel = '';     // e.g. "01-11-2026 to 30-11-2026"
+  let _periodISO = {from:'', to:''};  // raw ISO for filenames
+
+  // v42.0: The Attendance Compliance tab exists for BOTH warden and admin.
+  // Both panels use the same inner element ids (ac-*), and both panels stay
+  // in the DOM (one hidden). document.getElementById always returns the FIRST
+  // match in DOM order — the warden panel — so the admin panel would silently
+  // read/write the warden's hidden inputs and appear broken. acEl() resolves an
+  // element inside the panel that is currently VISIBLE, so each role's tab
+  // drives its own inputs/outputs.
+  function _activePanel() {
+    const adm = document.getElementById('adm-tab-attcomp');
+    if(adm && !adm.classList.contains('hidden')) return adm;
+    const wr = document.getElementById('wr-tab-attcomp');
+    return wr || document;
+  }
+  function acEl(id) {
+    const root = _activePanel();
+    if(!root) return document.getElementById(id);
+    // querySelector('#id') is scoped to root but '#id' still matches globally
+    // in old browsers; use the element's own id search inside root instead.
+    const el = root.querySelector('#' + CSS.escape(id));
+    return el || document.getElementById(id);
+  }
+
+  // ── PIN -> normalized roll. Returns null if not parseable.
+  // PIN format: 137 + BB + YY + RRR (10 digits, institute prefix 137)
+  //   1371525001 -> 137 | 15(CE) | 25(2025) | 001 -> "001/CE/2025"
+  function pinToRoll(pin) {
+    const p = String(pin).trim();
+    if(!/^\d{10}$/.test(p)) return null;
+    if(!p.startsWith('137')) return null;
+    const branch = p.slice(3,5);
+    const yr = p.slice(5,7);
+    const roll = p.slice(7,10);
+    const b = BRANCH[branch];
+    if(!b) return null;
+    // Normalize roll: strip leading zeros so "1/CE/2025" == "01/CE/2025" == "001/CE/2025"
+    const rollNum = String(parseInt(roll, 10));
+    return rollNum + '/' + b + '/20' + yr;
+  }
+
+  // Normalize a stored rollFull the same way (strip leading zeros in the
+  // roll segment) so the comparison is padding-tolerant.
+  function normalizeRoll(rollFull) {
+    if(!rollFull) return '';
+    const s = String(rollFull).trim();
+    // Format "NN/BRANCH/YYYY" — strip leading zeros from the first segment.
+    const m = s.match(/^(\d+)\/([A-Za-z]+)\/(\d{4})$/);
+    if(!m) return s.toLowerCase();
+    return String(parseInt(m[1],10)) + '/' + m[2].toUpperCase() + '/' + m[3];
+  }
+
+  // ── Parse a single .dat File object (plain text, tab-separated, CRLF).
+  // Returns {punches:[{pin,date,hm}], stats:{total,parseable,unmatchedPins:Set}}.
+  async function parseDatFile(file) {
+    const text = await file.text();
+    const lines = text.split(/\r?\n/);
+    const punches = [];
+    let total = 0;
+    const unmatchedPins = new Set();
+    for(const line of lines) {
+      if(!line.trim()) continue;
+      total++;
+      // Format: PIN<TAB>YYYY-MM-DD HH:MM:SS<TAB>verify<TAB>inout<TAB>workcode<TAB>reserved
+      const parts = line.split('\t');
+      if(parts.length < 2) continue;
+      const pin = (parts[0]||'').trim();
+      const dtStr = (parts[1]||'').trim();
+      // Match "YYYY-MM-DD HH:MM:SS"
+      const m = dtStr.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/);
+      if(!m) continue;
+      const date = m[1] + '-' + m[2] + '-' + m[3];
+      const hm = parseInt(m[4],10) + parseInt(m[5],10)/60.0;
+      const roll = pinToRoll(pin);
+      if(!roll) unmatchedPins.add(pin);
+      punches.push({pin, date, hm, roll});
+    }
+    return {punches, stats:{total, parseable: punches.length - Array.from(unmatchedPins).reduce((a,p)=>a+countPin(punches,p),0), unmatchedPins}};
+  }
+  function countPin(punches, pin){ return punches.filter(p=>p.pin===pin).length; }
+
+  // ── Load students + leaves + holidays in parallel when tab opens.
+  async function onTabEnter() {
+    // Default the date window to the current month (1st -> last day).
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    const lastDay = new Date(y, m + 1, 0).getDate();
+    const pad = n => String(n).padStart(2, '0');
+    const fEl = acEl('ac-from');
+    const tEl = acEl('ac-to');
+    if(fEl && !fEl.value) fEl.value = y + '-' + pad(m+1) + '-01';
+    if(tEl && !tEl.value) tEl.value = y + '-' + pad(m+1) + '-' + pad(lastDay);
+    loadHolidays();
+  }
+
+  // ── Holiday CRUD UI ───────────────────────────────────────────────────────
+  async function loadHolidays() {
+    const r = await callBackend('getHolidays', {});
+    const listEl = acEl('ac-hol-list');
+    if(!r.success) {
+      if(listEl) listEl.innerHTML = '<div style="padding:14px;color:var(--danger);font-size:13px">Failed: '+(r.error||'')+'</div>';
+      _holidays = [];
+      return;
+    }
+    _holidays = r.holidays || [];
+    renderHolidays();
+  }
+
+  function renderHolidays() {
+    const el = acEl('ac-hol-list');
+    if(!el) return;
+    if(!_holidays.length) {
+      el.innerHTML = '<div style="padding:18px;text-align:center;color:var(--gray-400);font-size:13px">No holidays set. Add institute holidays (any date, including Sunday) above.</div>';
+      return;
+    }
+    let html = '<table class="data-table" style="min-width:100%"><thead><tr><th>Date</th><th>Day</th><th>Description</th><th>Added By</th><th style="width:80px">Action</th></tr></thead><tbody>';
+    const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    _holidays.forEach(h => {
+      const d = new Date(h.date + 'T00:00:00');
+      const day = dayNames[d.getDay()] || '';
+      html += '<tr><td style="font-weight:600">' + _fmtDispDDMMYYYY(h.date) + '</td><td>' + day + '</td><td>' + (h.description||'—') + '</td><td style="font-size:12px">' + (h.addedBy||'—') + '</td><td><button class="btn btn-sm" style="color:var(--danger);padding:2px 8px" onclick="AttComp.deleteHoliday(\'' + h.date + '\')">✕ Delete</button></td></tr>';
+    });
+    html += '</tbody></table>';
+    el.innerHTML = html;
+  }
+
+  async function addHoliday() {
+    const startEl = acEl('ac-hol-start');
+    const endEl   = acEl('ac-hol-end');
+    const descEl  = acEl('ac-hol-desc');
+    const msgEl   = acEl('ac-hol-msg');
+    const start   = startEl ? startEl.value : '';
+    const end     = endEl   ? endEl.value   : '';
+    const desc    = descEl  ? descEl.value.trim() : '';
+    if(!start || !end) { if(msgEl) msgEl.innerHTML = '<span style="color:var(--danger)">Please pick both From and To dates.</span>'; return; }
+    const s = new Date(start + 'T00:00:00');
+    const e = new Date(end + 'T00:00:00');
+    if(e < s) { if(msgEl) msgEl.innerHTML = '<span style="color:var(--danger)">The To date must be on or after the From date.</span>'; return; }
+    if(msgEl) msgEl.innerHTML = '<span style="color:var(--gray-500)">Saving…</span>';
+    const actor = AttComp.currentActor();
+    // Walk each date in the range inclusive. Sunday is a normal day for a
+    // hostel and CAN be a holiday, so we save every date in the range. The
+    // backend upserts, so an existing holiday on a date is overwritten
+    // rather than duplicated.
+    const results = {ok:0, errors:[]};
+    let cur = new Date(s);
+    while(cur <= e) {
+      const iso = cur.getFullYear() + '-' + String(cur.getMonth()+1).padStart(2,'0') + '-' + String(cur.getDate()).padStart(2,'0');
+      const r = await callBackend('saveHoliday', {date:iso, description:desc, addedBy:actor});
+      if(r.success) results.ok++;
+      else results.errors.push(iso + ': ' + (r.error||'failed'));
+      cur.setDate(cur.getDate() + 1);
+    }
+    if(startEl) startEl.value = '';
+    if(endEl) endEl.value = '';
+    if(descEl) descEl.value = '';
+    let summary = '✅ Added ' + results.ok + ' holiday(s).';
+    if(results.errors.length) summary += ' ⚠ ' + results.errors.length + ' failed: ' + results.errors.join('; ');
+    if(msgEl) msgEl.innerHTML = '<span style="color:' + (results.errors.length ? 'var(--warning)' : 'var(--success)') + '">' + summary + '</span>';
+    loadHolidays();
+  }
+
+  // Bug 3 fix: list the selected .dat file names immediately after selection.
+  function listSelectedFiles() {
+    const input = acEl('ac-dat-files');
+    const listEl = acEl('ac-files-list');
+    if(!input || !listEl) return;
+    const files = input.files;
+    if(!files || !files.length) { listEl.innerHTML = ''; return; }
+    let html = '<strong>' + files.length + ' file(s) selected:</strong><ul style="margin:4px 0 0 18px;padding:0">';
+    for(let i = 0; i < files.length; i++) {
+      html += '<li style="list-style:disc">' + files[i].name + ' <span style="color:var(--gray-400)">(' + (files[i].size/1024).toFixed(1) + ' KB)</span></li>';
+    }
+    html += '</ul>';
+    listEl.innerHTML = html;
+  }
+
+  async function deleteHoliday(date) {
+    if(!confirm('Delete holiday for ' + _fmtDispDDMMYYYY(date) + '?')) return;
+    const r = await callBackend('deleteHoliday', {date});
+    if(!r.success) { alert('Failed: ' + (r.error||'')); return; }
+    loadHolidays();
+  }
+
+  // ── Generate the compliance report ────────────────────────────────────────
+  // ── Generate the compliance report ────────────────────────────────────────
+  async function generate() {
+    const btn = acEl('ac-gen-btn');
+    const statusEl = acEl('ac-gen-status');
+    const filesInput = acEl('ac-dat-files');
+    // Bug F: read the date window instead of month + year.
+    const fromStr = acEl('ac-from')?.value;
+    const toStr   = acEl('ac-to')?.value;
+    if(btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner spinner-dark"></span> Processing…'; }
+    if(statusEl) statusEl.innerHTML = '';
+
+    if(!fromStr || !toStr) {
+      if(statusEl) statusEl.innerHTML = '<span style="color:var(--danger)">Pick both From and To dates.</span>';
+      if(btn) { btn.disabled = false; btn.innerHTML = '🔄 Parse & Generate Report'; }
+      return;
+    }
+    const fromDate = new Date(fromStr + 'T00:00:00');
+    const toDate   = new Date(toStr   + 'T00:00:00');
+    if(isNaN(fromDate.getTime()) || isNaN(toDate.getTime()) || toDate < fromDate) {
+      if(statusEl) statusEl.innerHTML = '<span style="color:var(--danger)">The To date must be on or after the From date.</span>';
+      if(btn) { btn.disabled = false; btn.innerHTML = '🔄 Parse & Generate Report'; }
+      return;
+    }
+    const files = filesInput?.files;
+    if(!files || !files.length) {
+      if(statusEl) statusEl.innerHTML = '<span style="color:var(--danger)">Select at least one .dat file.</span>';
+      if(btn) { btn.disabled = false; btn.innerHTML = '🔄 Parse & Generate Report'; }
+      return;
+    }
+
+    try {
+      // 1. Parse every uploaded .dat file (parallel)
+      if(statusEl) statusEl.innerHTML = '<span style="color:var(--gray-500)">Parsing ' + files.length + ' file(s)…</span>';
+      const parsed = await Promise.all(Array.from(files).map(f => parseDatFile(f).then(r => ({file:f.name, ...r}))));
+      _fileSummary = parsed.map(p => ({
+        file: p.file,
+        total: p.stats.total,
+        parseable: p.punches.length,
+        unmatchedPins: Array.from(p.stats.unmatchedPins)
+      }));
+
+      // 2. Merge all punches
+      _punches = [].concat(...parsed.map(p => p.punches));
+
+      // 3. Load students + leaves + holidays + debar records (parallel)
+      if(statusEl) statusEl.innerHTML = '<span style="color:var(--gray-500)">Loading students, leaves, holidays, debar records…</span>';
+      const [stuR, lvR, holR, debarR] = await Promise.all([
+        callBackend('getAllStudents', {}),
+        callBackend('getWardenLeaves', {}),
+        callBackend('getHolidays', {}),
+        callBackend('getDebars', {})
+      ]);
+      _students = (stuR.success && stuR.students) ? stuR.students : (stuR.success && stuR.allStudents) ? stuR.allStudents : [];
+      _leaves = (lvR.success && lvR.leaves) ? lvR.leaves : [];
+      _holidays = (holR.success && holR.holidays) ? holR.holidays : [];
+      // Bug D: build a roll -> most-recent ACTIVE debar date map.
+      // getDebars returns {students:[{rollFull, debarRecords:[{debarredAt, active, semesters,...}]}]}
+      const _debarMap = {};   // normalizedRoll -> ISO date string (debarredAt, date part)
+      if(debarR.success && debarR.students) {
+        debarR.students.forEach(stu => {
+          const recs = stu.debarRecords || [];
+          // Keep the most recent ACTIVE debar record's date.
+          let latest = null;
+          recs.forEach(d => {
+            if(!d.active) return;
+            const iso = (d.debarredAt || '').slice(0, 10);   // ISO date part
+            if(!iso) return;
+            if(!latest || iso > latest) latest = iso;
+          });
+          if(latest) {
+            const nr = normalizeRoll(stu.rollFull);
+            if(nr) _debarMap[nr] = latest;
+          }
+        });
+      }
+
+      // 4. Build working days for the date window. This is a hostel — every day
+      //    of the week is a working day (Sunday included). Only institute-holiday
+      //    dates (from the Holiday Settings sheet) are excluded.
+      const holidaySet = new Set(_holidays.map(h => h.date));
+      const workingDays = [];
+      {
+        let cur = new Date(fromDate);
+        while(cur <= toDate) {
+          const iso = cur.getFullYear() + '-' + String(cur.getMonth()+1).padStart(2,'0') + '-' + String(cur.getDate()).padStart(2,'0');
+          if(holidaySet.has(iso)) { /* institute holiday — excluded */ }
+          else workingDays.push(iso);
+          cur.setDate(cur.getDate() + 1);
+        }
+      }
+
+      // 5. Build student lookup by normalized roll
+      const stuMap = {};  // normalizedRoll -> {rollFull, name, status}
+      _students.forEach(s => {
+        const nr = normalizeRoll(s.rollFull);
+        if(nr) stuMap[nr] = {rollFull: s.rollFull, name: s.name || '—', status: s.status || ''};
+      });
+
+      // 6. Build per-(roll,date) punch buckets: morning/evening present?
+      const punchMap = {};  // normalizedRoll -> {date -> {m:bool, e:bool}}
+      _punches.forEach(p => {
+        if(!p.roll) return;
+        if(!punchMap[p.roll]) punchMap[p.roll] = {};
+        if(!punchMap[p.roll][p.date]) punchMap[p.roll][p.date] = {m:false, e:false};
+        if(p.hm >= MOR_START && p.hm <= MOR_END) punchMap[p.roll][p.date].m = true;
+        if(p.hm >= EVE_START && p.hm <= EVE_END) punchMap[p.roll][p.date].e = true;
+      });
+
+      // 7. Build approved-leave coverage (Bug B: leave dates are DD-MM-YYYY).
+      //    normalizeLeaveDate handles DD-MM-YYYY, YYYY-MM-DD, and Date objects.
+      function leaveToISO(v) {
+        if(v instanceof Date && !isNaN(v.getTime()))
+          return v.getFullYear() + '-' + String(v.getMonth()+1).padStart(2,'0') + '-' + String(v.getDate()).padStart(2,'0');
+        const s = String(v||'').trim();
+        if(!s) return '';
+        // DD-MM-YYYY  (the stored format)
+        let m = s.match(/^(\d{2})-(\d{2})-(\d{4})/);
+        if(m) return m[3] + '-' + m[2] + '-' + m[1];
+        // YYYY-MM-DD
+        m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if(m) return m[1] + '-' + m[2] + '-' + m[3];
+        return '';
+      }
+      const leaveMap = {};  // normalizedRoll -> Set<isoDate>
+      _leaves.forEach(l => {
+        if((l.status||'').toLowerCase() !== 'approved') return;
+        const nr = normalizeRoll(l.rollFull);
+        if(!nr) return;
+        const fromISO = leaveToISO(l.departureDt);
+        const toISO   = leaveToISO(l.returnDt);
+        if(!fromISO || !toISO) return;
+        if(!leaveMap[nr]) leaveMap[nr] = new Set();
+        let cur = new Date(fromISO + 'T00:00:00');
+        const end = new Date(toISO + 'T00:00:00');
+        while(cur <= end) {
+          const iso = cur.getFullYear() + '-' + String(cur.getMonth()+1).padStart(2,'0') + '-' + String(cur.getDate()).padStart(2,'0');
+          leaveMap[nr].add(iso);
+          cur.setDate(cur.getDate() + 1);
+        }
+      });
+
+      // 8. Compile per-student report.
+      //    Bug C: students with zero punches across all files are "Not
+      //    Registered in Biometric" — pulled into a separate appendix and
+      //    NOT shown in the main compliance table.
+      //    Bug D: debarred students' attendance is capped at their debar
+      //    date; working days after that date are ignored for that student.
+      _report = [];
+      _notRegistered = [];
+      _unmatched = [];
+      const punchedRolls = new Set(Object.keys(punchMap));
+      punchedRolls.forEach(r => {
+        if(!stuMap[r]) _unmatched.push({roll: r});
+      });
+      const rawUnmatched = new Set();
+      _fileSummary.forEach(fs => fs.unmatchedPins.forEach(p => rawUnmatched.add(p)));
+
+      Object.keys(stuMap).forEach(nr => {
+        const stu = stuMap[nr];
+        const pm = punchMap[nr] || {};
+        const lm = leaveMap[nr] || new Set();
+        const debarDate = _debarMap[nr] || '';   // ISO or ''
+        // Effective working days for this student: if debarred, drop days
+        // strictly after the debar date.
+        const effDays = debarDate ? workingDays.filter(iso => iso <= debarDate) : workingDays;
+        let present = 0, absent = 0, leave = 0, awp = 0;
+        effDays.forEach(iso => {
+          const b = pm[iso] || {m:false, e:false};
+          const isPresent = b.m && b.e;
+          const isLeave = lm.has(iso);
+          if(isPresent) present++;
+          else {
+            absent++;
+            if(isLeave) leave++;
+            else awp++;
+          }
+        });
+        // Bug C: not-registered detection = zero punches across all files.
+        const hasPunches = punchedRolls.has(nr);
+        const row = {roll: stu.rollFull, name: stu.name, present, absent, leave, awp,
+                     debarDate, notRegistered: !hasPunches};
+        if(!hasPunches) _notRegistered.push(row);
+        else _report.push(row);
+      });
+      // Sort both lists by roll
+      _report.sort((a,b) => (a.roll||'').localeCompare(b.roll||'', undefined, {numeric:true}));
+      _notRegistered.sort((a,b) => (a.roll||'').localeCompare(b.roll||'', undefined, {numeric:true}));
+
+      // 9. Render preview
+      _periodLabel = _fmtDispDDMMYYYY(fromStr) + ' to ' + _fmtDispDDMMYYYY(toStr);
+      _periodISO = {from: fromStr, to: toStr};
+      renderFileSummary();
+      renderPreview();
+      if(statusEl) statusEl.innerHTML = '<span style="color:var(--success)">✅ ' + (_report.length + _notRegistered.length) + ' students (' + _report.length + ' biometric · ' + _notRegistered.length + ' not registered) · ' + workingDays.length + ' working days · ' + _punches.length + ' punches merged</span>';
+    } catch(err) {
+      console.error('AttComp.generate error', err);
+      if(statusEl) statusEl.innerHTML = '<span style="color:var(--danger)">Error: ' + (err.message||err) + '</span>';
+    } finally {
+      if(btn) { btn.disabled = false; btn.innerHTML = '🔄 Parse & Generate Report'; }
+    }
+  }
+
+  function renderFileSummary() {
+    const wrap = acEl('ac-files-summary');
+    const tbl = acEl('ac-files-table');
+    if(!wrap || !tbl) return;
+    if(!_fileSummary.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    let totalPunches = 0, totalParseable = 0, totalUnmatched = 0;
+    _fileSummary.forEach(f => {
+      totalPunches += f.total;
+      totalParseable += f.parseable;
+      totalUnmatched += f.unmatchedPins.length;
+    });
+    let html = '<table class="data-table" style="min-width:600px"><thead><tr><th>File</th><th>Punches</th><th>Parseable</th><th>Unmatched PINs</th></tr></thead><tbody>';
+    _fileSummary.forEach(f => {
+      html += '<tr><td style="font-family:monospace;font-size:12px">' + f.file + '</td><td>' + f.total + '</td><td>' + f.parseable + '</td><td>' + (f.unmatchedPins.length ? '<span style="color:var(--warning)">'+f.unmatchedPins.length+' ('+f.unmatchedPins.join(', ')+')</span>' : '0') + '</td></tr>';
+    });
+    html += '<tr style="font-weight:700;background:#f0f7ff"><td>MERGED</td><td>' + totalPunches + '</td><td>' + totalParseable + '</td><td>' + totalUnmatched + '</td></tr>';
+    html += '</tbody></table>';
+    tbl.innerHTML = html;
+  }
+
+  // Bug E: render the report period banner + the not-registered appendix.
+  function renderPreview() {
+    const wrap = acEl('ac-preview-wrap');
+    const tbl = acEl('ac-preview-table');
+    const banner = acEl('ac-period-banner');
+    const notregWrap = acEl('ac-notreg-wrap');
+    const notregList = acEl('ac-notreg-list');
+    const unmWrap = acEl('ac-unmatched-wrap');
+    const unmList = acEl('ac-unmatched-list');
+    if(!wrap || !tbl) return;
+    wrap.style.display = 'block';
+
+    // Period banner (Bug E)
+    if(banner) {
+      banner.innerHTML =
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+          '<span style="font-size:20px">🗓️</span>' +
+          '<div><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600)">Report Period</div>' +
+          '<div style="font-size:16px;font-weight:700;color:#1a6b3c">' + _periodLabel + '</div></div>' +
+          '<div style="margin-left:auto;font-size:11px;color:var(--gray-500);text-align:right">Every day is a working day (incl. Sunday — hostel).<br>Institute holidays excluded from working days.</div>' +
+        '</div>';
+    }
+
+    // Main compliance table (Bug D: debar date column)
+    const COLS = ['Roll','Name of Student','Debar Date','Present','Absent','Leave Taken','Absent without Permission'];
+    let html = '<table class="data-table" style="min-width:880px"><thead><tr>';
+    COLS.forEach(c => html += '<th>' + c + '</th>');
+    html += '</tr></thead><tbody>';
+    let tP=0,tA=0,tL=0,tW=0;
+    _report.forEach(r => {
+      tP += r.present; tA += r.absent; tL += r.leave; tW += r.awp;
+      const debarCell = r.debarDate
+        ? '<span style="color:var(--danger);font-weight:600">' + _fmtDispDDMMYYYY(r.debarDate) + '</span>'
+        : '<span style="color:var(--gray-300)">—</span>';
+      html += '<tr><td style="font-weight:600;color:var(--navy)">' + (r.roll||'—') + '</td><td>' + (r.name||'—') + '</td><td style="text-align:center">' + debarCell + '</td><td style="text-align:center">' + r.present + '</td><td style="text-align:center">' + r.absent + '</td><td style="text-align:center">' + r.leave + '</td><td style="text-align:center;color:var(--danger);font-weight:600">' + r.awp + '</td></tr>';
+    });
+    html += '<tr style="font-weight:700;background:#f0f7ff"><td colspan="3">TOTAL</td><td style="text-align:center">' + tP + '</td><td style="text-align:center">' + tA + '</td><td style="text-align:center">' + tL + '</td><td style="text-align:center">' + tW + '</td></tr>';
+    html += '</tbody></table>';
+    tbl.innerHTML = html;
+
+    // Not-registered appendix (Bug C)
+    if(_notRegistered.length && notregWrap && notregList) {
+      notregWrap.style.display = 'block';
+      let nhtml = '<div style="margin-bottom:8px">' + _notRegistered.length + ' student(s) registered in the hostel but with no biometric punches in the uploaded file(s). Please register their biometric attendance.</div>';
+      nhtml += '<table class="data-table" style="min-width:480px;background:#fff"><thead><tr><th>Roll</th><th>Name of Student</th><th>Debar Date</th></tr></thead><tbody>';
+      _notRegistered.forEach(r => {
+        const debarCell = r.debarDate
+          ? '<span style="color:var(--danger);font-weight:600">' + _fmtDispDDMMYYYY(r.debarDate) + '</span>'
+          : '<span style="color:var(--gray-300)">—</span>';
+        nhtml += '<tr><td style="font-weight:600;color:var(--navy)">' + (r.roll||'—') + '</td><td>' + (r.name||'—') + '</td><td style="text-align:center">' + debarCell + '</td></tr>';
+      });
+      nhtml += '</tbody></table>';
+      notregList.innerHTML = nhtml;
+    } else if(notregWrap) {
+      notregWrap.style.display = 'none';
+    }
+
+    // Unmatched appendix (unchanged)
+    const allUnmatched = _unmatched.concat(Array.from(new Set(_fileSummary.flatMap(f => f.unmatchedPins))).map(p => ({pin: p})));
+    if(allUnmatched.length && unmWrap && unmList) {
+      unmWrap.style.display = 'block';
+      unmList.innerHTML = allUnmatched.map(u => u.roll ? 'Roll ' + u.roll + ' (10-digit PIN, not in student DB)' : 'PIN ' + u.pin + ' (not 10-digit 137-prefix)').join('<br>');
+    } else if(unmWrap) {
+      unmWrap.style.display = 'none';
+    }
+  }
+
+  // ── Exports ──────────────────────────────────────────────────────────────
+  function exportXlsx() {
+    if(!_report.length && !_notRegistered.length) { toast('Generate the report first.', 'error'); return; }
+    const hostel = _rptInstituteName();
+    const genDate = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+    const wb = XLSX.utils.book_new();
+    const headerRows = [
+      [hostel],
+      ['Attendance Compliance Report'],
+      ['Period: ' + _periodLabel, '', '', '', '', '', 'Generated: ' + genDate],
+      ['Present rule: morning 06:00–11:00 AND evening 19:00–22:30 (same day). Every day is a working day (incl. Sunday — hostel). Institute holidays excluded. Debarred students: attendance counted only up to the debar date.'],
+      []
+    ];
+    const dataHeaders = ['Roll','Name of Student','Debar Date','Present','Absent','Leave Taken','Absent without Permission'];
+    const dataRows = _report.map(r => [r.roll, r.name, r.debarDate ? _fmtDispDDMMYYYY(r.debarDate) : '', r.present, r.absent, r.leave, r.awp]);
+    const tP = _report.reduce((a,r)=>a+r.present,0);
+    const tA = _report.reduce((a,r)=>a+r.absent,0);
+    const tL = _report.reduce((a,r)=>a+r.leave,0);
+    const tW = _report.reduce((a,r)=>a+r.awp,0);
+    const sumRow = ['TOTAL','', '', tP,tA,tL,tW];
+    const wsData = [...headerRows, dataHeaders, ...dataRows, [], sumRow];
+    const ws = XLSX.utils.aoa_to_sheet(wsData);
+    ws['!cols'] = [16,28,14,10,10,14,24].map(w => ({wch:w}));
+    XLSX.utils.book_append_sheet(wb, ws, 'Compliance');
+
+    // Not-registered sheet (Bug C)
+    if(_notRegistered.length) {
+      const nrData = [
+        ['Students Not Registered in Biometric — no punches in uploaded files'],
+        ['Period: ' + _periodLabel],
+        [],
+        ['Roll','Name of Student','Debar Date'],
+        ..._notRegistered.map(r => [r.roll, r.name, r.debarDate ? _fmtDispDDMMYYYY(r.debarDate) : ''])
+      ];
+      const wsN = XLSX.utils.aoa_to_sheet(nrData);
+      wsN['!cols'] = [16,28,14].map(w => ({wch:w}));
+      XLSX.utils.book_append_sheet(wb, wsN, 'Not Registered');
+    }
+
+    // Unmatched appendix sheet
+    const allUnmatched = _unmatched.concat(Array.from(new Set(_fileSummary.flatMap(f => f.unmatchedPins))).map(p => ({pin:p})));
+    if(allUnmatched.length) {
+      const wsU = XLSX.utils.aoa_to_sheet([
+        ['Unmatched PINs / Rolls — not resolved to a student'],
+        [],
+        ['PIN or Roll','Reason'],
+        ...allUnmatched.map(u => [u.roll ? u.roll : u.pin, u.roll ? '10-digit PIN, roll not in Students DB' : 'Not a 10-digit 137-prefix PIN'])
+      ]);
+      XLSX.utils.book_append_sheet(wb, wsU, 'Unmatched PINs');
+    }
+    XLSX.writeFile(wb, 'Attendance_Compliance_' + _periodISO.from + '_to_' + _periodISO.to + '.xlsx');
+    toast('Compliance report .xlsx downloaded.', 'success');
+  }
+
+  function exportPdf() {
+    if(!_report.length && !_notRegistered.length) { toast('Generate the report first.', 'error'); return; }
+    const hostel = _rptInstituteName();
+    const genDate = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+    const win = window.open('', '_blank');
+    let rows = '';
+    let tP=0,tA=0,tL=0,tW=0;
+    _report.forEach(r => {
+      tP+=r.present; tA+=r.absent; tL+=r.leave; tW+=r.awp;
+      const debar = r.debarDate ? _fmtDispDDMMYYYY(r.debarDate) : '—';
+      rows += '<tr><td>'+(r.roll||'—')+'</td><td>'+(r.name||'—')+'</td><td style="text-align:center">'+debar+'</td><td style="text-align:center">'+r.present+'</td><td style="text-align:center">'+r.absent+'</td><td style="text-align:center">'+r.leave+'</td><td style="text-align:center">'+r.awp+'</td></tr>';
+    });
+    // Not-registered section
+    let notregHtml = '';
+    if(_notRegistered.length) {
+      notregHtml = '<h4 style="margin-top:18px;color:#a00">Students Not Registered in Biometric ('+_notRegistered.length+')</h4>';
+      notregHtml += '<div style="font-size:10px;color:#555;margin-bottom:6px">Hostel-registered students with no punches in the uploaded file(s). Register their biometric attendance.</div>';
+      notregHtml += '<table style="width:100%;border-collapse:collapse;margin-top:6px"><thead><tr><th style="text-align:left;border-bottom:1px solid #999;padding:4px 6px">Roll</th><th style="text-align:left;border-bottom:1px solid #999;padding:4px 6px">Name of Student</th><th style="text-align:left;border-bottom:1px solid #999;padding:4px 6px">Debar Date</th></tr></thead><tbody>';
+      _notRegistered.forEach(r => {
+        notregHtml += '<tr><td style="padding:3px 6px;border-bottom:1px solid #eee;font-family:monospace">'+(r.roll||'—')+'</td><td style="padding:3px 6px;border-bottom:1px solid #eee">'+(r.name||'—')+'</td><td style="padding:3px 6px;border-bottom:1px solid #eee;text-align:center">'+(r.debarDate?_fmtDispDDMMYYYY(r.debarDate):'—')+'</td></tr>';
+      });
+      notregHtml += '</tbody></table>';
+    }
+    let unmatchedHtml = '';
+    const allUnmatched = _unmatched.concat(Array.from(new Set(_fileSummary.flatMap(f => f.unmatchedPins))).map(p => ({pin:p})));
+    if(allUnmatched.length) {
+      unmatchedHtml = '<h4 style="margin-top:18px;color:#a00">Unmatched PINs (not resolved to a student)</h4><table style="width:100%;border-collapse:collapse;margin-top:6px"><thead><tr><th style="text-align:left;border-bottom:1px solid #999;padding:4px 6px">PIN / Roll</th><th style="text-align:left;border-bottom:1px solid #999;padding:4px 6px">Reason</th></tr></thead><tbody>';
+      allUnmatched.forEach(u => {
+        unmatchedHtml += '<tr><td style="padding:3px 6px;border-bottom:1px solid #eee;font-family:monospace">'+(u.roll||u.pin)+'</td><td style="padding:3px 6px;border-bottom:1px solid #eee;font-size:10px">'+(u.roll?'10-digit PIN, roll not in Students DB':'Not a 10-digit 137-prefix PIN')+'</td></tr>';
+      });
+      unmatchedHtml += '</tbody></table>';
+    }
+    win.document.write('<!DOCTYPE html><html><head><title>Attendance Compliance — ' + _periodLabel + '</title><style>body{font-family:Arial,sans-serif;font-size:11px;color:#000;padding:20px}h2{margin:0 0 2px;font-size:15px}h3{margin:0 0 4px;font-size:13px}.meta{font-size:11px;color:#555;margin-bottom:6px}.period{font-size:13px;font-weight:700;color:#1a6b3c;background:#eef7ef;border:1.5px solid #1a6b3c;border-radius:4px;padding:8px 12px;margin-bottom:12px}table{width:100%;border-collapse:collapse}th{background:#0f2744;color:#fff;padding:6px 8px;text-align:left;font-size:10px}td{padding:5px 8px;border-bottom:1px solid #ddd;font-size:10px}tr:nth-child(even) td{background:#f8f8f8}@media print{@page{margin:15mm}}</style></head><body><h2>' + hostel + '</h2><h3>Attendance Compliance Report</h3><div class="period">🗓️ Report Period: ' + _periodLabel + '</div><div class="meta">Present rule: morning 06:00–11:00 AND evening 19:00–22:30 (same day). Every day is a working day (incl. Sunday — hostel). Institute holidays excluded. Debarred students: attendance counted up to the debar date. Generated: ' + genDate + '</div><table><thead><tr><th>Roll</th><th>Name of Student</th><th>Debar Date</th><th>Present</th><th>Absent</th><th>Leave Taken</th><th>Absent without Permission</th></tr></thead><tbody>' + rows + '<tr style="font-weight:700;background:#eef3fa"><td colspan="3">TOTAL</td><td style="text-align:center">'+tP+'</td><td style="text-align:center">'+tA+'</td><td style="text-align:center">'+tL+'</td><td style="text-align:center">'+tW+'</td></tr></tbody></table>' + notregHtml + unmatchedHtml + '</body></html>');
+    win.document.close();
+    win.focus();
+    setTimeout(()=>win.print(), 600);
+  }
+
+  // Derive the actor name for the audit field: 'Warden' or 'Admin' depending on
+  // which section is currently visible (sec-warden vs sec-admin). The frontend
+  // does not store a logged-in name global; the existing Notices feature also
+  // just hardcodes 'Warden', so this matches that convention but is section-aware.
+  function currentActor() {
+    const w = document.getElementById('sec-warden');
+    const a = document.getElementById('sec-admin');
+    if(a && !a.classList.contains('hidden')) return 'Admin';
+    return 'Warden';
+  }
+
+  return {
+    onTabEnter, loadHolidays, addHoliday, deleteHoliday, listSelectedFiles,
+    generate, exportXlsx, exportPdf, currentActor
+  };
+})();
 </script>
 </body>
 </html>
