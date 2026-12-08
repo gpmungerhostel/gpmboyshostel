@@ -1991,7 +1991,7 @@
 
       </div><!-- end wr-tab-reports -->
 
-      <!-- ── ATTENDANCE COMPLIANCE TAB (v42.0) ─────────────────────────────── -->
+      <!-- ── ATTENDANCE COMPLIANCE TAB (v44.0) ─────────────────────────────── -->
       <div id="wr-tab-attcomp" class="hidden">
         <div class="alert alert-info" style="font-size:12.5px;margin-bottom:14px">
           📊 <strong>Attendance Compliance</strong> — match biometric attendance (.dat) with
@@ -2052,16 +2052,14 @@
             </div>
           </div>
           <div style="padding:16px 20px;background:#f4fff7">
-            <!-- Step 1: upload + month -->
+            <!-- v50.0: .dat upload moved to Section D. Section B now keeps ONLY
+                 the date window + generate button. Upload the .dat file(s) in
+                 Section D first (saved raw biometric data), then come back here
+                 to pick a date window and generate the compiled compliance report. -->
+            <!-- Step 1: pick a date window -->
             <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">Step 1 — Upload .dat file(s) & pick date window</div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">Step 1 — Pick a date window</div>
               <div class="form-row" style="margin-bottom:10px">
-                <div class="field" style="margin-bottom:0">
-                  <label>Biometric .dat file(s) <span class="req">*</span></label>
-                  <input type="file" id="ac-dat-files" accept=".dat,.txt" multiple style="font-size:12px" onchange="AttComp.listSelectedFiles()"/>
-                  <div id="ac-files-list" style="font-size:12px;color:var(--gray-600);margin-top:6px"></div>
-                  <div style="font-size:11px;color:var(--gray-500);margin-top:4px">Select all device exports for the month together (multi-device supported).</div>
-                </div>
                 <div class="field" style="margin-bottom:0">
                   <label>From <span class="req">*</span></label>
                   <input type="date" id="ac-from"/>
@@ -2071,7 +2069,10 @@
                   <input type="date" id="ac-to"/>
                 </div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <div style="font-size:11px;color:var(--gray-500);margin-top:6px">
+                Tip: upload the biometric .dat file(s) in <strong>Section D</strong> first — they are archived there as the saved raw biometric attendance data, then used by this report.
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
                 <button class="btn btn-primary" onclick="AttComp.generate()" id="ac-gen-btn">🔄 Parse & Generate Report</button>
                 <span id="ac-gen-status" style="font-size:12px;align-self:center"></span>
               </div>
@@ -2103,6 +2104,75 @@
                 <div id="ac-unmatched-list" style="font-size:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-sm);padding:10px 12px"></div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- ── SUB D: BIOMETRIC ATTENDANCE RAW DATA (v45.0) ───────────────── -->
+        <div style="border:1.5px solid #cfe2ff;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#0f2744,#1a4a7c);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">🗄️</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">D. Biometric Attendance — Raw Data</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Archive of every punch from uploaded .dat files · export to .xlsx or PDF with summary</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" style="background:#fff;color:#0f2744;border-color:#fff;font-weight:600" onclick="AttComp.exportBioRaw('xlsx')">⬇ Download .xlsx</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="AttComp.exportBioRaw('pdf')">🖨 Print / PDF</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f4f8ff">
+            <div style="font-size:12px;color:var(--gray-600);margin-bottom:10px">
+              Export every archived punch (PIN, roll, date, time, source file) for a chosen period, with a summary report appended.
+              Pick a preset below or set a custom date range, then click <strong>Load Preview</strong> to see the count and summary before downloading.
+              Re-uploading the same .dat updates existing rows in place (dedup by PIN + date + time); new punches are appended.
+            </div>
+
+            <!-- v50.0: .dat upload moved here from Section B. Section D is where
+                 the saved raw biometric attendance data report is generated and
+                 downloaded, so the upload control belongs here. Parsed punches
+                 are archived (server-side) and then used by the compliance
+                 report in Section B. -->
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">📤 Upload Biometric .dat file(s)</div>
+              <div class="field" style="margin-bottom:0">
+                <label>Biometric .dat file(s) <span class="req">*</span></label>
+                <input type="file" id="ac-dat-files" accept=".dat,.txt" multiple style="font-size:12px" onchange="AttComp.listSelectedFiles()"/>
+                <div id="ac-files-list" style="font-size:12px;color:var(--gray-600);margin-top:6px"></div>
+                <div style="font-size:11px;color:var(--gray-500);margin-top:4px">Select all device exports for the period together (multi-device supported). Uploaded punches are archived here as the saved raw biometric data and reused by the compliance report in Section B.</div>
+              </div>
+            </div>
+
+            <!-- Preset chips -->
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('today')">Today</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('yesterday')">Yesterday</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('week')">This Week</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('lastweek')">Last Week</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('month')">This Month</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('lastmonth')">Last Month</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('30')">Last 30 Days</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('all')">All Data</button>
+            </div>
+
+            <div class="form-row" style="margin-bottom:12px">
+              <div class="field" style="margin-bottom:0">
+                <label>Date Range — From</label>
+                <input type="date" id="ac-bio-from"/>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>Date Range — To</label>
+                <input type="date" id="ac-bio-to"/>
+              </div>
+              <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end;gap:6px">
+                <button class="btn btn-sm" style="background:#0f2744;color:#fff;border-color:#0f2744" onclick="AttComp.previewBioCount()">👁 Load Preview</button>
+                <button class="btn btn-sm btn-secondary" onclick="AttComp.clearBioFilters()">✕ Clear</button>
+              </div>
+            </div>
+            <div id="ac-bio-status" style="font-size:12px;color:var(--gray-600);min-height:18px;margin-bottom:10px"></div>
+            <!-- Preview + summary area -->
+            <div id="ac-bio-preview" style="display:none;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px"></div>
           </div>
         </div>
 
@@ -3017,70 +3087,7 @@
       </div>
 
     </div><!-- .card -->
-  </div><!-- adm-dashboard -->
-
-  <!-- ── ADMIN STUDENT DETAIL PANEL ── -->
-  <div id="adm-detail-panel" class="hidden">
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
-        <button class="back-link" onclick="admCloseDetail()">← Back to Allotment</button>
-        <span id="adm-detail-title" style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy)"></span>
-      </div>
-      <div id="adm-detail-info" class="info-grid"></div>
-
-      <!-- Edit Accommodation button — shown inline after allotment row -->
-      <div id="adm-detail-edit-allot-btn" style="margin:4px 0 16px 0">
-        <button class="btn btn-secondary btn-sm" onclick="admDetailToggleAllotForm()">
-          ✏ Edit Accommodation Details
-        </button>
-      </div>
-
-      <!-- Inline fill-accommodation form (hidden until button clicked) -->
-      <div id="adm-detail-allot-form" class="hidden" style="border:1.5px solid var(--navy-mid);border-radius:var(--radius-lg);padding:20px;background:var(--info-bg);margin-bottom:20px">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
-          <div class="section-heading" style="margin-bottom:0">Fill Accommodation Details</div>
-          <button class="btn btn-secondary btn-sm" onclick="admDetailToggleAllotForm()">✕ Close</button>
-        </div>
-        <div class="form-row">
-          <div class="field">
-            <label>Hostel Block <span class="req">*</span></label>
-            <select id="adm-detail-hostel">
-              <option>BH-01</option><option>BH-02</option><option>GH-01</option><option>GH-02</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Room Number <span class="req">*</span></label>
-            <input type="text" id="adm-detail-room" placeholder="e.g. T-20"/>
-            <div class="err-msg hidden" id="err-adm-detail-room"></div>
-          </div>
-          <div class="field">
-            <label>Bed Number <span class="req">*</span></label>
-            <input type="text" id="adm-detail-bed" placeholder="e.g. B-01"/>
-            <div class="err-msg hidden" id="err-adm-detail-bed"></div>
-          </div>
-          <div class="field">
-            <label>Chair Number <span class="req">*</span></label>
-            <input type="text" id="adm-detail-chair" placeholder="e.g. C-01"/>
-            <div class="err-msg hidden" id="err-adm-detail-chair"></div>
-          </div>
-          <div class="field" style="grid-column:1/-1">
-            <label>Table Number <span class="req">*</span></label>
-            <input type="text" id="adm-detail-table" placeholder="e.g. D-01"/>
-            <div class="err-msg hidden" id="err-adm-detail-table"></div>
-          </div>
-        </div>
-        <button class="btn btn-primary" id="btn-adm-detail-allot" onclick="admDetailSaveAllotment()">
-          💾 Save Accommodation — Forward to Warden
-        </button>
-        <div id="adm-detail-allot-msg" style="margin-top:12px"></div>
-      </div>
-
-      <div id="adm-detail-payments" style="margin-top:4px"></div>
-    </div>
-  </div>
-
-
-      <!-- ── ATTENDANCE COMPLIANCE TAB (v42.0) ─────────────────────────────── -->
+      <!-- ── ATTENDANCE COMPLIANCE TAB (v44.0) ─────────────────────────────── -->
       <div id="adm-tab-attcomp" class="hidden">
         <div class="alert alert-info" style="font-size:12.5px;margin-bottom:14px">
           📊 <strong>Attendance Compliance</strong> (admin) — same as the warden view: match biometric
@@ -3141,16 +3148,14 @@
             </div>
           </div>
           <div style="padding:16px 20px;background:#f4fff7">
-            <!-- Step 1: upload + month -->
+            <!-- v50.0: .dat upload moved to Section D. Section B now keeps ONLY
+                 the date window + generate button. Upload the .dat file(s) in
+                 Section D first (saved raw biometric data), then come back here
+                 to pick a date window and generate the compiled compliance report. -->
+            <!-- Step 1: pick a date window -->
             <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
-              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">Step 1 — Upload .dat file(s) & pick date window</div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">Step 1 — Pick a date window</div>
               <div class="form-row" style="margin-bottom:10px">
-                <div class="field" style="margin-bottom:0">
-                  <label>Biometric .dat file(s) <span class="req">*</span></label>
-                  <input type="file" id="ac-dat-files" accept=".dat,.txt" multiple style="font-size:12px" onchange="AttComp.listSelectedFiles()"/>
-                  <div id="ac-files-list" style="font-size:12px;color:var(--gray-600);margin-top:6px"></div>
-                  <div style="font-size:11px;color:var(--gray-500);margin-top:4px">Select all device exports for the month together (multi-device supported).</div>
-                </div>
                 <div class="field" style="margin-bottom:0">
                   <label>From <span class="req">*</span></label>
                   <input type="date" id="ac-from"/>
@@ -3160,7 +3165,10 @@
                   <input type="date" id="ac-to"/>
                 </div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <div style="font-size:11px;color:var(--gray-500);margin-top:6px">
+                Tip: upload the biometric .dat file(s) in <strong>Section D</strong> first — they are archived there as the saved raw biometric attendance data, then used by this report.
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
                 <button class="btn btn-primary" onclick="AttComp.generate()" id="ac-gen-btn">🔄 Parse & Generate Report</button>
                 <span id="ac-gen-status" style="font-size:12px;align-self:center"></span>
               </div>
@@ -3192,6 +3200,75 @@
                 <div id="ac-unmatched-list" style="font-size:12px;background:#fff8e1;border:1px solid #ffe082;border-radius:var(--radius-sm);padding:10px 12px"></div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- ── SUB D: BIOMETRIC ATTENDANCE RAW DATA (v45.0) ───────────────── -->
+        <div style="border:1.5px solid #cfe2ff;border-radius:var(--radius-lg);overflow:hidden;margin-bottom:20px">
+          <div style="background:linear-gradient(135deg,#0f2744,#1a4a7c);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="font-size:22px">🗄️</span>
+              <div>
+                <div style="font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:700">D. Biometric Attendance — Raw Data</div>
+                <div style="font-size:11px;color:rgba(255,255,255,.65)">Archive of every punch from uploaded .dat files · export to .xlsx or PDF with summary</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sm" style="background:#fff;color:#0f2744;border-color:#fff;font-weight:600" onclick="AttComp.exportBioRaw('xlsx')">⬇ Download .xlsx</button>
+              <button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="AttComp.exportBioRaw('pdf')">🖨 Print / PDF</button>
+            </div>
+          </div>
+          <div style="padding:16px 20px;background:#f4f8ff">
+            <div style="font-size:12px;color:var(--gray-600);margin-bottom:10px">
+              Export every archived punch (PIN, roll, date, time, source file) for a chosen period, with a summary report appended.
+              Pick a preset below or set a custom date range, then click <strong>Load Preview</strong> to see the count and summary before downloading.
+              Re-uploading the same .dat updates existing rows in place (dedup by PIN + date + time); new punches are appended.
+            </div>
+
+            <!-- v50.0: .dat upload moved here from Section B. Section D is where
+                 the saved raw biometric attendance data report is generated and
+                 downloaded, so the upload control belongs here. Parsed punches
+                 are archived (server-side) and then used by the compliance
+                 report in Section B. -->
+            <div style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-600);margin-bottom:10px">📤 Upload Biometric .dat file(s)</div>
+              <div class="field" style="margin-bottom:0">
+                <label>Biometric .dat file(s) <span class="req">*</span></label>
+                <input type="file" id="ac-dat-files" accept=".dat,.txt" multiple style="font-size:12px" onchange="AttComp.listSelectedFiles()"/>
+                <div id="ac-files-list" style="font-size:12px;color:var(--gray-600);margin-top:6px"></div>
+                <div style="font-size:11px;color:var(--gray-500);margin-top:4px">Select all device exports for the period together (multi-device supported). Uploaded punches are archived here as the saved raw biometric data and reused by the compliance report in Section B.</div>
+              </div>
+            </div>
+
+            <!-- Preset chips -->
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('today')">Today</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('yesterday')">Yesterday</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('week')">This Week</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('lastweek')">Last Week</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('month')">This Month</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('lastmonth')">Last Month</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('30')">Last 30 Days</button>
+              <button type="button" class="btn btn-sm" style="padding:3px 10px;background:#fff;border:1px solid var(--gray-300);font-size:11px" onclick="AttComp.setBioPreset('all')">All Data</button>
+            </div>
+
+            <div class="form-row" style="margin-bottom:12px">
+              <div class="field" style="margin-bottom:0">
+                <label>Date Range — From</label>
+                <input type="date" id="ac-bio-from"/>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>Date Range — To</label>
+                <input type="date" id="ac-bio-to"/>
+              </div>
+              <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end;gap:6px">
+                <button class="btn btn-sm" style="background:#0f2744;color:#fff;border-color:#0f2744" onclick="AttComp.previewBioCount()">👁 Load Preview</button>
+                <button class="btn btn-sm btn-secondary" onclick="AttComp.clearBioFilters()">✕ Clear</button>
+              </div>
+            </div>
+            <div id="ac-bio-status" style="font-size:12px;color:var(--gray-600);min-height:18px;margin-bottom:10px"></div>
+            <!-- Preview + summary area -->
+            <div id="ac-bio-preview" style="display:none;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:14px"></div>
           </div>
         </div>
 
@@ -3298,6 +3375,69 @@
         </div>
       </div><!-- end adm-tab-attcomp -->
 
+  </div><!-- adm-dashboard -->
+
+  <!-- ── ADMIN STUDENT DETAIL PANEL ── -->
+  <div id="adm-detail-panel" class="hidden">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+        <button class="back-link" onclick="admCloseDetail()">← Back to Allotment</button>
+        <span id="adm-detail-title" style="font-family:'Playfair Display',serif;font-size:17px;color:var(--navy)"></span>
+      </div>
+      <div id="adm-detail-info" class="info-grid"></div>
+
+      <!-- Edit Accommodation button — shown inline after allotment row -->
+      <div id="adm-detail-edit-allot-btn" style="margin:4px 0 16px 0">
+        <button class="btn btn-secondary btn-sm" onclick="admDetailToggleAllotForm()">
+          ✏ Edit Accommodation Details
+        </button>
+      </div>
+
+      <!-- Inline fill-accommodation form (hidden until button clicked) -->
+      <div id="adm-detail-allot-form" class="hidden" style="border:1.5px solid var(--navy-mid);border-radius:var(--radius-lg);padding:20px;background:var(--info-bg);margin-bottom:20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div class="section-heading" style="margin-bottom:0">Fill Accommodation Details</div>
+          <button class="btn btn-secondary btn-sm" onclick="admDetailToggleAllotForm()">✕ Close</button>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Hostel Block <span class="req">*</span></label>
+            <select id="adm-detail-hostel">
+              <option>BH-01</option><option>BH-02</option><option>GH-01</option><option>GH-02</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Room Number <span class="req">*</span></label>
+            <input type="text" id="adm-detail-room" placeholder="e.g. T-20"/>
+            <div class="err-msg hidden" id="err-adm-detail-room"></div>
+          </div>
+          <div class="field">
+            <label>Bed Number <span class="req">*</span></label>
+            <input type="text" id="adm-detail-bed" placeholder="e.g. B-01"/>
+            <div class="err-msg hidden" id="err-adm-detail-bed"></div>
+          </div>
+          <div class="field">
+            <label>Chair Number <span class="req">*</span></label>
+            <input type="text" id="adm-detail-chair" placeholder="e.g. C-01"/>
+            <div class="err-msg hidden" id="err-adm-detail-chair"></div>
+          </div>
+          <div class="field" style="grid-column:1/-1">
+            <label>Table Number <span class="req">*</span></label>
+            <input type="text" id="adm-detail-table" placeholder="e.g. D-01"/>
+            <div class="err-msg hidden" id="err-adm-detail-table"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-adm-detail-allot" onclick="admDetailSaveAllotment()">
+          💾 Save Accommodation — Forward to Warden
+        </button>
+        <div id="adm-detail-allot-msg" style="margin-top:12px"></div>
+      </div>
+
+      <div id="adm-detail-payments" style="margin-top:4px"></div>
+    </div>
+  </div>
+
+
 
 </section>
 
@@ -3319,7 +3459,7 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbzq_QiZK6mqc1S5Z4WNCS_c
 // ─── BACKEND VERSION CHECK ──────────────────────────────────────────────────
 // Fetches the backend version on page load and displays a small status banner
 // on the Download Provisional Letter page. Helps verify the deployment is current.
-const EXPECTED_BACKEND_VERSION = 'v42.0';
+const EXPECTED_BACKEND_VERSION = 'v50.0';
 // v38.0: API key for Layer 1 security. This key is stored in the Config sheet as
 // "api_secret". It's visible in the HTML source (unavoidable in a client-side app),
 // but it stops URL-only attackers who don't have the key. Layer 2 (session tokens)
@@ -8808,7 +8948,7 @@ function wrFilterStudents() {
 
   const q = (document.getElementById('wr-students-search')?.value||'').toLowerCase().trim();
 
-  // v42.0: search also matches room no. — typing a room number lists every
+  // v44.0: search also matches room no. — typing a room number lists every
   // student residing in that room (hostelInfo.roomNo).
   const matchFn = s => !q ||
     s.name.toLowerCase().includes(q) ||
@@ -13626,7 +13766,7 @@ function admFilterAllStudents() {
   const allActive = admStudents.filter(s => s.status !== 'alumni');
   const allAlumni = admStudents.filter(s => s.status === 'alumni');
 
-  // v42.0: search also matches room no. — typing a room number lists every
+  // v44.0: search also matches room no. — typing a room number lists every
   // student residing in that room (hostelInfo.roomNo).
   const matchFn = s => !q ||
     s.name.toLowerCase().includes(q) ||
@@ -15631,10 +15771,21 @@ async function doUndebarStudent(rollFull, debarId, studentName) {
     let msg = stillDebarred
       ? 'Debarment record lifted. Student still has other active debar records.'
       : 'Debarment lifted. Student status restored to Approved.';
-    if(!stillDebarred && r.hdnIssued) {
-      msg += ' Hostel Fee Demand Notice (HDN) issued for current session.';
-    } else if(!stillDebarred && r.hdnIssued === false) {
-      msg += ' No outstanding fee due for current session — HDN not required.';
+    // v49.0: On lift, HDNs are issued for (a) any mid-session debar session whose
+    // fee was held as "debarred_due" and is now restored to outstanding, AND (b)
+    // the current active session the student is being lifted into (if it had no
+    // due yet and isn't paid). Fully-skipped sessions are billed as if they never
+    // happened — no fee, no HDN, no dues — so don't mention them.
+    if(!stillDebarred) {
+      const n = r.hdnCount || 0;
+      if(n > 0) {
+        const sems = (r.hdnSessions||[]).join(', ');
+        msg += ' ' + n + ' Hostel Fee Demand Notice(s) issued for: ' + (sems || 'the debarred session(s)') + '.';
+      } else if(r.feeWaived === false) {
+        msg += ' No mid-session fee held and no current-session due created — no HDN required. Fully-skipped sessions are not billed.';
+      } else {
+        msg += ' Fee was waived for the debarment period — no HDN required.';
+      }
     }
     toast(msg, 'success');
   } else {
@@ -16896,7 +17047,7 @@ loadHomeNotices();
 <script>
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// v42.0: ATTENDANCE COMPLIANCE — AttComp namespace
+// v44.0: ATTENDANCE COMPLIANCE — AttComp namespace
 // ─────────────────────────────────────────────────────────────────────────────
 // Tab feature for BOTH warden and admin (shared code). Three sub-sections:
 //   A. Holiday Settings   — CRUD on the backend Holidays sheet
@@ -16931,7 +17082,7 @@ const AttComp = (function() {
   let _periodLabel = '';     // e.g. "01-11-2026 to 30-11-2026"
   let _periodISO = {from:'', to:''};  // raw ISO for filenames
 
-  // v42.0: The Attendance Compliance tab exists for BOTH warden and admin.
+  // v44.0: The Attendance Compliance tab exists for BOTH warden and admin.
   // Both panels use the same inner element ids (ac-*), and both panels stay
   // in the DOM (one hidden). document.getElementById always returns the FIRST
   // match in DOM order — the warden panel — so the admin panel would silently
@@ -16979,6 +17130,33 @@ const AttComp = (function() {
     const m = s.match(/^(\d+)\/([A-Za-z]+)\/(\d{4})$/);
     if(!m) return s.toLowerCase();
     return String(parseInt(m[1],10)) + '/' + m[2].toUpperCase() + '/' + m[3];
+  }
+
+  // v50.0: Format a list of ISO dates as human-readable month blocks.
+  // Input:  ['2026-09-01','2026-09-07','2026-09-25','2026-10-03']
+  // Output: 'Sept. 26: 1, 7, 25; Oct. 26: 3'
+  // Months are grouped, abbreviated (Sept., Oct., Nov., ...), with a 2-digit
+  // year. Days are listed ascending, comma-separated. Multiple months are
+  // separated by '; '. Empty input → ''.
+  const _MONTH_ABBR = ['Jan.','Feb.','Mar.','Apr.','May.','Jun.','Jul.','Aug.','Sept.','Oct.','Nov.','Dec.'];
+  function formatDateList(isoDates) {
+    if(!Array.isArray(isoDates) || !isoDates.length) return '';
+    // Group by year-month key.
+    const groups = {};  // '2026-09' -> Set<dayNumber>
+    isoDates.forEach(iso => {
+      const mm = String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if(!mm) return;
+      const key = mm[1] + '-' + mm[2];
+      if(!groups[key]) groups[key] = [];
+      groups[key].push(parseInt(mm[3], 10));
+    });
+    const keys = Object.keys(groups).sort();
+    const parts = keys.map(k => {
+      const yr = k.slice(0,4), mo = parseInt(k.slice(5,7),10);
+      const days = Array.from(new Set(groups[k])).sort((a,b)=>a-b);
+      return _MONTH_ABBR[mo-1] + ' ' + yr.slice(2) + ': ' + days.join(', ');
+    });
+    return parts.join('; ');
   }
 
   // ── Parse a single .dat File object (plain text, tab-separated, CRLF).
@@ -17159,6 +17337,37 @@ const AttComp = (function() {
       // 2. Merge all punches
       _punches = [].concat(...parsed.map(p => p.punches));
 
+      // v44.0: Archive raw punches to the "Biometric Attendance" sheet.
+      // Dedup is by (pin | dateISO | timeHM) server-side, so re-uploading the
+      // same .dat or an overlapping one updates in place; new punches append.
+      // We do this fire-and-forget (don't block the report on the archive)
+      // and surface the result in the file-summary later if needed.
+      (async () => {
+        try {
+          // Convert each merged punch {pin, date, hm} -> {pin, dateISO, timeHM, sourceFile}
+          // carrying the source filename from the parsed[] entry it came from.
+          const archivePunches = [];
+          parsed.forEach(p => {
+            (p.punches || []).forEach(pch => {
+              // hm is decimal hours (e.g. 14.5 = 14:30). Convert to "HH:MM".
+              const totalMin = Math.round((pch.hm || 0) * 60);
+              const hh = String(Math.floor(totalMin / 60) % 24).padStart(2, '0');
+              const mm = String(totalMin % 60).padStart(2, '0');
+              archivePunches.push({
+                pin:        pch.pin || '',
+                dateISO:    pch.date || '',
+                timeHM:     hh + ':' + mm,
+                rollFull:   pch.roll || '',
+                sourceFile: p.file || ''
+              });
+            });
+          });
+          if(archivePunches.length) {
+            await callBackend('saveBiometricAttendance', { punches: archivePunches });
+          }
+        } catch(e) { console.warn('saveBiometricAttendance failed (non-fatal):', e && e.message); }
+      })();
+
       // 3. Load students + leaves + holidays + debar records (parallel)
       if(statusEl) statusEl.innerHTML = '<span style="color:var(--gray-500)">Loading students, leaves, holidays, debar records…</span>';
       const [stuR, lvR, holR, debarR] = await Promise.all([
@@ -17281,6 +17490,8 @@ const AttComp = (function() {
         // strictly after the debar date.
         const effDays = debarDate ? workingDays.filter(iso => iso <= debarDate) : workingDays;
         let present = 0, absent = 0, leave = 0, awp = 0;
+        const leaveDates = [];  // v50.0: ISO dates that counted as "Leave Taken"
+        const awpDates   = [];  // v50.0: ISO dates "Absent without Permission"
         effDays.forEach(iso => {
           const b = pm[iso] || {m:false, e:false};
           const isPresent = b.m && b.e;
@@ -17288,14 +17499,15 @@ const AttComp = (function() {
           if(isPresent) present++;
           else {
             absent++;
-            if(isLeave) leave++;
-            else awp++;
+            if(isLeave) { leave++; leaveDates.push(iso); }
+            else        { awp++;   awpDates.push(iso);   }
           }
         });
         // Bug C: not-registered detection = zero punches across all files.
         const hasPunches = punchedRolls.has(nr);
         const row = {roll: stu.rollFull, name: stu.name, present, absent, leave, awp,
-                     debarDate, notRegistered: !hasPunches};
+                     debarDate, notRegistered: !hasPunches,
+                     leaveDates, awpDates};  // v50.0
         if(!hasPunches) _notRegistered.push(row);
         else _report.push(row);
       });
@@ -17363,7 +17575,7 @@ const AttComp = (function() {
 
     // Main compliance table (Bug D: debar date column)
     const COLS = ['Roll','Name of Student','Debar Date','Present','Absent','Leave Taken','Absent without Permission'];
-    let html = '<table class="data-table" style="min-width:880px"><thead><tr>';
+    let html = '<table class="data-table" style="min-width:980px"><thead><tr>';
     COLS.forEach(c => html += '<th>' + c + '</th>');
     html += '</tr></thead><tbody>';
     let tP=0,tA=0,tL=0,tW=0;
@@ -17372,7 +17584,16 @@ const AttComp = (function() {
       const debarCell = r.debarDate
         ? '<span style="color:var(--danger);font-weight:600">' + _fmtDispDDMMYYYY(r.debarDate) + '</span>'
         : '<span style="color:var(--gray-300)">—</span>';
-      html += '<tr><td style="font-weight:600;color:var(--navy)">' + (r.roll||'—') + '</td><td>' + (r.name||'—') + '</td><td style="text-align:center">' + debarCell + '</td><td style="text-align:center">' + r.present + '</td><td style="text-align:center">' + r.absent + '</td><td style="text-align:center">' + r.leave + '</td><td style="text-align:center;color:var(--danger);font-weight:600">' + r.awp + '</td></tr>';
+      // v50.0: date-list lines under "Leave Taken" and "Absent without Permission".
+      const leaveDatesStr = formatDateList(r.leaveDates);
+      const awpDatesStr   = formatDateList(r.awpDates);
+      const leaveSub = leaveDatesStr
+        ? '<div style="font-size:10px;color:var(--gray-500);font-weight:400;margin-top:3px;line-height:1.35;white-space:normal;max-width:220px">📅 ' + leaveDatesStr + '</div>'
+        : '';
+      const awpSub = awpDatesStr
+        ? '<div style="font-size:10px;color:var(--gray-500);font-weight:400;margin-top:3px;line-height:1.35;white-space:normal;max-width:220px">📅 ' + awpDatesStr + '</div>'
+        : '';
+      html += '<tr><td style="font-weight:600;color:var(--navy)">' + (r.roll||'—') + '</td><td>' + (r.name||'—') + '</td><td style="text-align:center">' + debarCell + '</td><td style="text-align:center">' + r.present + '</td><td style="text-align:center">' + r.absent + '</td><td style="text-align:center">' + r.leave + leaveSub + '</td><td style="text-align:center;color:var(--danger);font-weight:600">' + r.awp + awpSub + '</td></tr>';
     });
     html += '<tr style="font-weight:700;background:#f0f7ff"><td colspan="3">TOTAL</td><td style="text-align:center">' + tP + '</td><td style="text-align:center">' + tA + '</td><td style="text-align:center">' + tL + '</td><td style="text-align:center">' + tW + '</td></tr>';
     html += '</tbody></table>';
@@ -17414,20 +17635,22 @@ const AttComp = (function() {
     const headerRows = [
       [hostel],
       ['Attendance Compliance Report'],
-      ['Period: ' + _periodLabel, '', '', '', '', '', 'Generated: ' + genDate],
+      ['Period: ' + _periodLabel, '', '', '', '', '', '', '', 'Generated: ' + genDate],
       ['Present rule: morning 06:00–11:00 AND evening 19:00–22:30 (same day). Every day is a working day (incl. Sunday — hostel). Institute holidays excluded. Debarred students: attendance counted only up to the debar date.'],
       []
     ];
-    const dataHeaders = ['Roll','Name of Student','Debar Date','Present','Absent','Leave Taken','Absent without Permission'];
-    const dataRows = _report.map(r => [r.roll, r.name, r.debarDate ? _fmtDispDDMMYYYY(r.debarDate) : '', r.present, r.absent, r.leave, r.awp]);
+    // v50.0: added two columns — "Leave Dates" and "AWP Dates" — listing the
+    // specific dates (grouped by month) under the Leave Taken and AWP counts.
+    const dataHeaders = ['Roll','Name of Student','Debar Date','Present','Absent','Leave Taken','Leave Dates','Absent without Permission','AWP Dates'];
+    const dataRows = _report.map(r => [r.roll, r.name, r.debarDate ? _fmtDispDDMMYYYY(r.debarDate) : '', r.present, r.absent, r.leave, formatDateList(r.leaveDates), r.awp, formatDateList(r.awpDates)]);
     const tP = _report.reduce((a,r)=>a+r.present,0);
     const tA = _report.reduce((a,r)=>a+r.absent,0);
     const tL = _report.reduce((a,r)=>a+r.leave,0);
     const tW = _report.reduce((a,r)=>a+r.awp,0);
-    const sumRow = ['TOTAL','', '', tP,tA,tL,tW];
+    const sumRow = ['TOTAL','', '', tP,tA,tL,'',tW,''];
     const wsData = [...headerRows, dataHeaders, ...dataRows, [], sumRow];
     const ws = XLSX.utils.aoa_to_sheet(wsData);
-    ws['!cols'] = [16,28,14,10,10,14,24].map(w => ({wch:w}));
+    ws['!cols'] = [16,28,14,10,10,14,30,24,30].map(w => ({wch:w}));
     XLSX.utils.book_append_sheet(wb, ws, 'Compliance');
 
     // Not-registered sheet (Bug C)
@@ -17469,7 +17692,12 @@ const AttComp = (function() {
     _report.forEach(r => {
       tP+=r.present; tA+=r.absent; tL+=r.leave; tW+=r.awp;
       const debar = r.debarDate ? _fmtDispDDMMYYYY(r.debarDate) : '—';
-      rows += '<tr><td>'+(r.roll||'—')+'</td><td>'+(r.name||'—')+'</td><td style="text-align:center">'+debar+'</td><td style="text-align:center">'+r.present+'</td><td style="text-align:center">'+r.absent+'</td><td style="text-align:center">'+r.leave+'</td><td style="text-align:center">'+r.awp+'</td></tr>';
+      // v50.0: date-list lines under "Leave Taken" and "Absent without Permission".
+      const leaveDatesStr = formatDateList(r.leaveDates);
+      const awpDatesStr   = formatDateList(r.awpDates);
+      const leaveSub = leaveDatesStr ? '<div style="font-size:8px;color:#666;font-weight:400;margin-top:2px;line-height:1.3;white-space:normal">'+leaveDatesStr+'</div>' : '';
+      const awpSub   = awpDatesStr   ? '<div style="font-size:8px;color:#666;font-weight:400;margin-top:2px;line-height:1.3;white-space:normal">'+awpDatesStr+'</div>' : '';
+      rows += '<tr><td>'+(r.roll||'—')+'</td><td>'+(r.name||'—')+'</td><td style="text-align:center">'+debar+'</td><td style="text-align:center">'+r.present+'</td><td style="text-align:center">'+r.absent+'</td><td style="text-align:center;vertical-align:top">'+r.leave+leaveSub+'</td><td style="text-align:center;vertical-align:top">'+r.awp+awpSub+'</td></tr>';
     });
     // Not-registered section
     let notregHtml = '';
@@ -17508,9 +17736,367 @@ const AttComp = (function() {
     return 'Warden';
   }
 
+  // ── v45.0: BIOMETRIC ATTENDANCE RAW-DATA EXPORT (with summary) ─────────
+  // Fetches archived punches (optionally filtered by date range), computes a
+  // summary (overall + per-student + per-date), and exports raw + summary as
+  // .xlsx (extra sheets) or PDF (after the raw table). Preset chips + a live
+  // preview/summary panel let the user see the count before downloading.
+  let _bioPreview = null;   // cached {punches, students, summary, rangeLabel}
+
+  // Set the From/To date inputs from a named preset. ISO YYYY-MM-DD strings.
+  function setBioPreset(preset) {
+    const fromEl = acEl('ac-bio-from'), toEl = acEl('ac-bio-to');
+    const pad = n => String(n).padStart(2,'0');
+    const iso = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+    const now = new Date();
+    let from = '', to = '';
+    switch(preset) {
+      case 'today':     from = to = iso(now); break;
+      case 'yesterday': { const d = new Date(now); d.setDate(d.getDate()-1); from = to = iso(d); break; }
+      case 'week': {     // Monday .. Sunday of current week
+        const d0 = new Date(now);
+        const dow = (d0.getDay()+6)%7; // 0=Mon
+        d0.setDate(d0.getDate()-dow);
+        const d1 = new Date(d0); d1.setDate(d1.getDate()+6);
+        from = iso(d0); to = iso(d1); break;
+      }
+      case 'lastweek': {
+        const d0 = new Date(now);
+        const dow = (d0.getDay()+6)%7;
+        d0.setDate(d0.getDate()-dow-7);
+        const d1 = new Date(d0); d1.setDate(d1.getDate()+6);
+        from = iso(d0); to = iso(d1); break;
+      }
+      case 'month': {    // 1st .. last day of current month
+        from = iso(new Date(now.getFullYear(), now.getMonth(), 1));
+        to   = iso(new Date(now.getFullYear(), now.getMonth()+1, 0)); break;
+      }
+      case 'lastmonth': {
+        const y = now.getMonth()===0 ? now.getFullYear()-1 : now.getFullYear();
+        const m = now.getMonth()===0 ? 11 : now.getMonth()-1;
+        from = iso(new Date(y, m, 1));
+        to   = iso(new Date(y, m+1, 0)); break;
+      }
+      case '30': {
+        const d = new Date(now); d.setDate(d.getDate()-29); from = iso(d); to = iso(now); break;
+      }
+      case 'all': default: from = ''; to = ''; break;
+    }
+    if(fromEl) fromEl.value = from;
+    if(toEl)   toEl.value   = to;
+    const sEl = acEl('ac-bio-status');
+    if(sEl) sEl.textContent = preset==='all' ? 'Preset: All data (no date filter).' : ('Preset applied: ' + (from||'…') + ' → ' + (to||'…'));
+    // Hide stale preview so the user doesn't think it still matches.
+    _bioPreview = null;
+    const pv = acEl('ac-bio-preview');
+    if(pv) { pv.style.display = 'none'; pv.innerHTML = ''; }
+  }
+
+  // Build the summary object from raw punches + students. Returns:
+  //   { overall:{total, students, dates, morningPunches, eveningPunches, unmatchedPunches},
+  //     perStudent:[{roll, name, punches, dates, morning, evening}],
+  //     perDate:[{date, punches, students, morning, evening}] }
+  function _computeBioSummary(punches, students) {
+    // MOR/EVE bands mirror the compliance report (06:00-11:00, 19:00-22:30).
+    const MOR_START = 6.0, MOR_END = 11.0, EVE_START = 19.0, EVE_END = 22.5;
+    // name lookup by normalized roll (students already have rollFull + name)
+    const nameByRoll = {};
+    (students || []).forEach(s => {
+      const nr = normalizeRoll(s.rollFull || '');
+      if(nr) nameByRoll[nr] = s.name || '';
+    });
+    // unmatched = punch with no roll (PIN not resolved to a student)
+    let morningPunches = 0, eveningPunches = 0, unmatchedPunches = 0;
+    const stuMap = {};   // nr -> {roll, name, punches, dates:Set, morning, evening}
+    const dateMap = {};  // dateISO -> {punches, students:Set, morning, evening}
+    const dateSet = new Set();
+    const studentSet = new Set();
+    punches.forEach(p => {
+      const hm = _hmToDecimal(p.timeHM); // "HH:MM" -> decimal hours
+      const isM = hm >= MOR_START && hm <= MOR_END;
+      const isE = hm >= EVE_START && hm <= EVE_END;
+      if(isM) morningPunches++;
+      if(isE) eveningPunches++;
+      const nr = normalizeRoll(p.rollFull || '');
+      const resolved = !!nr && !!nameByRoll[nr];
+      if(!resolved) unmatchedPunches++;
+      if(nr) studentSet.add(nr);
+      dateSet.add(p.dateISO || '');
+      // per-student
+      if(nr) {
+        if(!stuMap[nr]) stuMap[nr] = { roll: p.rollFull || '', name: nameByRoll[nr] || '—', punches: 0, dates: new Set(), morning: 0, evening: 0 };
+        stuMap[nr].punches++;
+        if(p.dateISO) stuMap[nr].dates.add(p.dateISO);
+        if(isM) stuMap[nr].morning++;
+        if(isE) stuMap[nr].evening++;
+      }
+      // per-date
+      const d = p.dateISO || '';
+      if(!dateMap[d]) dateMap[d] = { punches: 0, students: new Set(), morning: 0, evening: 0 };
+      dateMap[d].punches++;
+      if(nr) dateMap[d].students.add(nr);
+      if(isM) dateMap[d].morning++;
+      if(isE) dateMap[d].evening++;
+    });
+    const perStudent = Object.keys(stuMap).map(nr => {
+      const s = stuMap[nr];
+      return { roll: s.roll, name: s.name, punches: s.punches, dates: s.dates.size, morning: s.morning, evening: s.evening };
+    }).sort((a,b) => (a.roll||'').localeCompare(b.roll||''));
+    const perDate = Object.keys(dateMap).sort().map(d => ({
+      date: d, punches: dateMap[d].punches, students: dateMap[d].students.size,
+      morning: dateMap[d].morning, evening: dateMap[d].evening
+    }));
+    return {
+      overall: {
+        total: punches.length,
+        students: studentSet.size,
+        dates: dateSet.size,
+        morningPunches, eveningPunches, unmatchedPunches
+      },
+      perStudent, perDate
+    };
+  }
+
+  // "HH:MM" -> decimal hours (14 -> 14, 14:30 -> 14.5). "" -> -1 (won't match any band).
+  function _hmToDecimal(hm) {
+    if(!hm) return -1;
+    const m = String(hm).match(/^(\d{1,2}):(\d{2})/);
+    if(!m) return -1;
+    return parseInt(m[1],10) + parseInt(m[2],10)/60;
+  }
+
+  // Load the punches + students for the current From/To, compute the summary,
+  // cache it for the export, and render an inline preview in the panel.
+  async function previewBioCount() {
+    const statusEl = acEl('ac-bio-status');
+    const previewEl = acEl('ac-bio-preview');
+    const fromEl = acEl('ac-bio-from'), toEl = acEl('ac-bio-to');
+    const from = fromEl ? fromEl.value : '';
+    const to   = toEl   ? toEl.value   : '';
+    if(statusEl) statusEl.textContent = 'Loading preview…';
+    try {
+      const [bioR, stuR] = await Promise.all([
+        callBackend('getBiometricAttendance', { from, to }),
+        callBackend('getAllStudents', {})
+      ]);
+      if(!bioR.success) {
+        if(statusEl) statusEl.textContent = 'Failed: ' + (bioR.error || 'unknown');
+        _bioPreview = null; if(previewEl){ previewEl.style.display='none'; }
+        return;
+      }
+      const punches = bioR.punches || [];
+      const students = (stuR.success && stuR.students) ? stuR.students : (stuR.success && stuR.allStudents) ? stuR.allStudents : [];
+      const summary = _computeBioSummary(punches, students);
+      const rangeLabel = (from || to) ? (_fmtDispDDMMYYYY(from) + ' to ' + _fmtDispDDMMYYYY(to)) : 'All archived data';
+      _bioPreview = { punches, students, summary, rangeLabel };
+      if(statusEl) statusEl.textContent = 'Preview ready: ' + punches.length + ' punches across ' + summary.overall.dates + ' date(s) and ' + summary.overall.students + ' student(s). Download to export raw data + summary.';
+      _renderBioPreview(previewEl, punches, summary, rangeLabel);
+    } catch(e) {
+      console.error('previewBioCount error', e);
+      if(statusEl) statusEl.textContent = 'Error: ' + (e && e.message || 'unknown');
+      _bioPreview = null; if(previewEl){ previewEl.style.display='none'; }
+    }
+  }
+
+  function _renderBioPreview(el, punches, summary, rangeLabel) {
+    if(!el) return;
+    const o = summary.overall;
+    // top K students by punch count (cap to 12 for the inline preview)
+    const topStudents = summary.perStudent.slice().sort((a,b)=>b.punches-a.punches).slice(0,12);
+    let studentRows = '';
+    if(topStudents.length) {
+      studentRows = '<table style="width:100%;border-collapse:collapse;margin-top:6px;font-size:11px"><thead><tr style="background:#eef3fa"><th style="text-align:left;padding:4px 6px;border-bottom:1px solid #bbb">Roll No.</th><th style="text-align:left;padding:4px 6px;border-bottom:1px solid #bbb">Name</th><th style="text-align:center;padding:4px 6px;border-bottom:1px solid #bbb">Punches</th><th style="text-align:center;padding:4px 6px;border-bottom:1px solid #bbb">Days</th><th style="text-align:center;padding:4px 6px;border-bottom:1px solid #bbb">Morn</th><th style="text-align:center;padding:4px 6px;border-bottom:1px solid #bbb">Eve</th></tr></thead><tbody>';
+      topStudents.forEach(s => {
+        studentRows += '<tr><td style="font-family:monospace;padding:3px 6px;border-bottom:1px solid #eee">'+(s.roll||'—')+'</td><td style="padding:3px 6px;border-bottom:1px solid #eee">'+(s.name||'—')+'</td><td style="text-align:center;padding:3px 6px;border-bottom:1px solid #eee">'+s.punches+'</td><td style="text-align:center;padding:3px 6px;border-bottom:1px solid #eee">'+s.dates+'</td><td style="text-align:center;padding:3px 6px;border-bottom:1px solid #eee">'+s.morning+'</td><td style="text-align:center;padding:3px 6px;border-bottom:1px solid #eee">'+s.evening+'</td></tr>';
+      });
+      const more = summary.perStudent.length - topStudents.length;
+      if(more>0) studentRows += '<tr><td colspan="6" style="padding:4px 6px;font-size:10px;color:#666;font-style:italic">…and '+more+' more student(s) in the full summary (in the export).</td></tr>';
+      studentRows += '</tbody></table>';
+    } else {
+      studentRows = '<div style="font-size:11px;color:#666">No resolved student punches in this range.</div>';
+    }
+    el.style.display = 'block';
+    el.innerHTML =
+      '<div style="font-size:12px;font-weight:700;color:#0f2744;margin-bottom:6px">📋 Preview — ' + rangeLabel + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+        _pvCard('Total Punches', o.total) +
+        _pvCard('Students', o.students) +
+        _pvCard('Dates', o.dates) +
+        _pvCard('Morning (06–11)', o.morningPunches) +
+        _pvCard('Evening (19–22:30)', o.eveningPunches) +
+        _pvCard('Unmatched PINs', o.unmatchedPunches) +
+      '</div>' +
+      '<div style="font-size:11px;font-weight:700;color:#0f2744;margin-bottom:2px">Top students by punch count</div>' + studentRows;
+  }
+
+  function _pvCard(label, val) {
+    return '<div style="flex:1;min-width:90px;background:#eef3fa;border:1px solid #c7d7ee;border-radius:6px;padding:8px 10px;text-align:center"><div style="font-size:10px;color:#0f2744;text-transform:uppercase;letter-spacing:.3px">'+label+'</div><div style="font-size:18px;font-weight:700;color:#0f2744">'+val+'</div></div>';
+  }
+
+  async function exportBioRaw(fmt) {
+    const statusEl = acEl('ac-bio-status');
+    const fromEl = acEl('ac-bio-from'), toEl = acEl('ac-bio-to');
+    const from = fromEl ? fromEl.value : '';
+    const to   = toEl   ? toEl.value   : '';
+    if(statusEl) statusEl.textContent = 'Fetching archived punches…';
+    try {
+      // If we already have a preview for the SAME range, reuse it (saves a fetch).
+      const sameRange = _bioPreview && (_bioPreview.rangeLabel === ((from||to) ? (_fmtDispDDMMYYYY(from)+' to '+_fmtDispDDMMYYYY(to)) : 'All archived data'));
+      let punches, students, summary, rangeLabel;
+      if(sameRange) {
+        punches = _bioPreview.punches; students = _bioPreview.students;
+        summary = _bioPreview.summary; rangeLabel = _bioPreview.rangeLabel;
+      } else {
+        const [bioR, stuR] = await Promise.all([
+          callBackend('getBiometricAttendance', { from, to }),
+          callBackend('getAllStudents', {})
+        ]);
+        if(!bioR.success) {
+          if(statusEl) statusEl.textContent = 'Failed: ' + (bioR.error || 'unknown');
+          toast('Failed to fetch biometric data: ' + (bioR.error||''), 'error');
+          return;
+        }
+        punches = bioR.punches || [];
+        students = (stuR.success && stuR.students) ? stuR.students : (stuR.success && stuR.allStudents) ? stuR.allStudents : [];
+        summary = _computeBioSummary(punches, students);
+        rangeLabel = (from || to) ? (_fmtDispDDMMYYYY(from) + ' to ' + _fmtDispDDMMYYYY(to)) : 'All archived data';
+        _bioPreview = { punches, students, summary, rangeLabel };
+      }
+      if(!punches.length) {
+        if(statusEl) statusEl.textContent = 'No archived punches found for the selected range.';
+        toast('No archived punches to export.', 'info');
+        return;
+      }
+      const hostel = _rptInstituteName();
+      const genDate = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+      const o = summary.overall;
+
+      if(fmt === 'xlsx') {
+        const wb = XLSX.utils.book_new();
+        // Sheet 1: raw punches
+        const rawHeader = [
+          [hostel],
+          ['Biometric Attendance — Raw Punch Data'],
+          ['Period: ' + rangeLabel, '', '', '', '', 'Generated: ' + genDate],
+          ['Source: archived from uploaded .dat files. Dedup by PIN + date + time.'],
+          []
+        ];
+        const dataHeaders = ['PIN','Roll No.','Date (YYYY-MM-DD)','Time (HH:MM)','Source File','Uploaded At'];
+        const dataRows = punches.map(p => [p.pin||'', p.rollFull||'', p.dateISO||'', p.timeHM||'', p.sourceFile||'', p.uploadedAt||'']);
+        const ws = XLSX.utils.aoa_to_sheet([...rawHeader, dataHeaders, ...dataRows]);
+        ws['!cols'] = [14,18,16,12,28,24].map(w => ({wch:w}));
+        XLSX.utils.book_append_sheet(wb, ws, 'Biometric Raw');
+
+        // Sheet 2: summary — overall stats + per-date
+        const sumHeader = [
+          [hostel],
+          ['Biometric Attendance — Summary Report'],
+          ['Period: ' + rangeLabel, '', 'Generated: ' + genDate],
+          [],
+          ['OVERALL STATISTICS', '', ''],
+          ['Metric', 'Value', ''],
+          ['Total Punches', o.total, ''],
+          ['Distinct Students', o.students, ''],
+          ['Distinct Dates', o.dates, ''],
+          ['Morning Punches (06:00–11:00)', o.morningPunches, ''],
+          ['Evening Punches (19:00–22:30)', o.eveningPunches, ''],
+          ['Punches Outside M/E Bands', o.total - o.morningPunches - o.eveningPunches, ''],
+          ['Unmatched PINs (no student)', o.unmatchedPunches, ''],
+          []
+        ];
+        const perDateHdr = ['Date (YYYY-MM-DD)', 'Total Punches', 'Distinct Students', 'Morning', 'Evening'];
+        const perDateRows = summary.perDate.map(d => [d.date, d.punches, d.students, d.morning, d.evening]);
+        const wsSum = XLSX.utils.aoa_to_sheet([...sumHeader, perDateHdr, ...perDateRows]);
+        wsSum['!cols'] = [32,16,18,10,10].map(w => ({wch:w}));
+        XLSX.utils.book_append_sheet(wb, wsSum, 'Summary by Date');
+
+        // Sheet 3: per-student summary
+        const stuHdr = ['Roll No.','Name','Total Punches','Distinct Days','Morning','Evening'];
+        const stuRows = summary.perStudent.map(s => [s.roll, s.name, s.punches, s.dates, s.morning, s.evening]);
+        const wsStu = XLSX.utils.aoa_to_sheet([
+          [hostel],
+          ['Biometric Attendance — Per-Student Summary'],
+          ['Period: ' + rangeLabel],
+          [],
+          stuHdr, ...stuRows
+        ]);
+        wsStu['!cols'] = [18,28,14,14,10,10].map(w => ({wch:w}));
+        XLSX.utils.book_append_sheet(wb, wsStu, 'Summary by Student');
+
+        const fname = 'Biometric_Raw_' + (from || 'all') + '_to_' + (to || 'all') + '.xlsx';
+        XLSX.writeFile(wb, fname);
+        if(statusEl) statusEl.textContent = 'Exported ' + punches.length + ' punches + summary to .xlsx (3 sheets).';
+        toast('Biometric .xlsx downloaded (raw + summary).', 'success');
+      } else {
+        // PDF via printable popup: raw table + summary section
+        const win = window.open('', '_blank');
+        let rows = '';
+        punches.forEach((p, i) => {
+          const bg = i % 2 ? '#f8f8f8' : '#fff';
+          rows += '<tr style="background:' + bg + '"><td style="font-family:monospace">' + (p.pin||'—') + '</td><td style="font-family:monospace">' + (p.rollFull||'—') + '</td><td>' + (p.dateISO||'—') + '</td><td style="text-align:center">' + (p.timeHM||'—') + '</td><td style="font-size:10px">' + (p.sourceFile||'—') + '</td></tr>';
+        });
+        // per-date summary rows
+        let perDateRowsHtml = '';
+        summary.perDate.forEach((d, i) => {
+          const bg = i % 2 ? '#f8f8f8' : '#fff';
+          perDateRowsHtml += '<tr style="background:'+bg+'"><td>'+d.date+'</td><td style="text-align:center">'+d.punches+'</td><td style="text-align:center">'+d.students+'</td><td style="text-align:center">'+d.morning+'</td><td style="text-align:center">'+d.evening+'</td></tr>';
+        });
+        // per-student summary rows (cap the PDF table to first 60, note the rest)
+        let perStuRowsHtml = '';
+        const cap = 60;
+        summary.perStudent.slice(0, cap).forEach((s, i) => {
+          const bg = i % 2 ? '#f8f8f8' : '#fff';
+          perStuRowsHtml += '<tr style="background:'+bg+'"><td style="font-family:monospace">'+(s.roll||'—')+'</td><td>'+(s.name||'—')+'</td><td style="text-align:center">'+s.punches+'</td><td style="text-align:center">'+s.dates+'</td><td style="text-align:center">'+s.morning+'</td><td style="text-align:center">'+s.evening+'</td></tr>';
+        });
+        const moreStudents = summary.perStudent.length - cap;
+        if(moreStudents > 0) perStuRowsHtml += '<tr><td colspan="6" style="font-size:10px;color:#666;font-style:italic;padding:4px 6px">…and '+moreStudents+' more student(s) — see the .xlsx for the full per-student summary.</td></tr>';
+
+        const summaryHtml =
+          '<div style="page-break-before:always"></div>' +
+          '<h3 style="color:#0f2744;margin-top:0">Summary Report</h3>' +
+          '<div class="meta" style="margin-bottom:8px">Computed from the ' + o.total + ' raw punches above. Morning = 06:00–11:00, Evening = 19:00–22:30 (same bands as the compliance report).</div>' +
+          '<h4 style="margin:8px 0 4px;color:#0f2744">Overall</h4>' +
+          '<table style="width:100%;border-collapse:collapse;margin-bottom:10px"><thead><tr><th>Metric</th><th style="text-align:center">Value</th></tr></thead><tbody>' +
+          '<tr><td>Total Punches</td><td style="text-align:center">'+o.total+'</td></tr>' +
+          '<tr><td>Distinct Students</td><td style="text-align:center">'+o.students+'</td></tr>' +
+          '<tr><td>Distinct Dates</td><td style="text-align:center">'+o.dates+'</td></tr>' +
+          '<tr><td>Morning Punches (06:00–11:00)</td><td style="text-align:center">'+o.morningPunches+'</td></tr>' +
+          '<tr><td>Evening Punches (19:00–22:30)</td><td style="text-align:center">'+o.eveningPunches+'</td></tr>' +
+          '<tr><td>Outside M/E Bands</td><td style="text-align:center">'+(o.total - o.morningPunches - o.eveningPunches)+'</td></tr>' +
+          '<tr><td>Unmatched PINs (no student)</td><td style="text-align:center">'+o.unmatchedPunches+'</td></tr>' +
+          '</tbody></table>' +
+          '<h4 style="margin:10px 0 4px;color:#0f2744">Per-Date Summary</h4>' +
+          '<table style="width:100%;border-collapse:collapse;margin-bottom:10px"><thead><tr><th>Date</th><th style="text-align:center">Punches</th><th style="text-align:center">Students</th><th style="text-align:center">Morning</th><th style="text-align:center">Evening</th></tr></thead><tbody>' + perDateRowsHtml + '</tbody></table>' +
+          '<h4 style="margin:10px 0 4px;color:#0f2744">Per-Student Summary</h4>' +
+          '<table style="width:100%;border-collapse:collapse"><thead><tr><th>Roll No.</th><th>Name</th><th style="text-align:center">Punches</th><th style="text-align:center">Days</th><th style="text-align:center">Morning</th><th style="text-align:center">Evening</th></tr></thead><tbody>' + perStuRowsHtml + '</tbody></table>';
+
+        win.document.write('<!DOCTYPE html><html><head><title>Biometric Attendance — Raw Data + Summary</title><style>body{font-family:Arial,sans-serif;font-size:11px;color:#000;padding:20px}h2{margin:0 0 2px;font-size:15px}h3{margin:0 0 4px;font-size:13px}.meta{font-size:11px;color:#555;margin-bottom:6px}.period{font-size:13px;font-weight:700;color:#0f2744;background:#eef3fa;border:1.5px solid #0f2744;border-radius:4px;padding:8px 12px;margin-bottom:12px}table{width:100%;border-collapse:collapse}th{background:#0f2744;color:#fff;padding:6px 8px;text-align:left;font-size:10px}td{padding:5px 8px;border-bottom:1px solid #ddd;font-size:10px}tr:nth-child(even) td{background:#f8f8f8}@media print{@page{margin:12mm}}</style></head><body><h2>' + hostel + '</h2><h3>Biometric Attendance — Raw Punch Data</h3><div class="period">🗓️ Period: ' + rangeLabel + '</div><div class="meta">Source: archived from uploaded .dat files. Dedup by PIN + date + time. Total punches: ' + punches.length + '. Generated: ' + genDate + '</div><table><thead><tr><th>PIN</th><th>Roll No.</th><th>Date</th><th>Time</th><th>Source File</th></tr></thead><tbody>' + rows + '</tbody></table>' + summaryHtml + '</body></html>');
+        win.document.close();
+        win.focus();
+        setTimeout(()=>win.print(), 600);
+        if(statusEl) statusEl.textContent = 'PDF opened with ' + punches.length + ' punches + summary (use Print → Save as PDF).';
+      }
+    } catch(e) {
+      console.error('exportBioRaw error', e);
+      if(statusEl) statusEl.textContent = 'Error: ' + (e && e.message || 'unknown');
+      toast('Export failed: ' + (e && e.message || ''), 'error');
+    }
+  }
+
+  function clearBioFilters() {
+    const f = acEl('ac-bio-from'), t = acEl('ac-bio-to'), s = acEl('ac-bio-status');
+    if(f) f.value = '';
+    if(t) t.value = '';
+    if(s) s.textContent = 'Date filters cleared. Next export will include ALL archived punches.';
+    _bioPreview = null;
+    const pv = acEl('ac-bio-preview');
+    if(pv) { pv.style.display = 'none'; pv.innerHTML = ''; }
+  }
+
   return {
     onTabEnter, loadHolidays, addHoliday, deleteHoliday, listSelectedFiles,
-    generate, exportXlsx, exportPdf, currentActor
+    generate, exportXlsx, exportPdf, exportBioRaw, clearBioFilters,
+    setBioPreset, previewBioCount, currentActor
   };
 })();
 </script>
