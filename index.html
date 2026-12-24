@@ -2430,6 +2430,15 @@
                 <textarea id="wr-emerg-reason" rows="2" placeholder="e.g. Family emergency — serious illness of parent"
                   style="width:100%;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;resize:vertical"></textarea>
               </div>
+              <!-- v52.21: Address During Leave — defaults to the student's home
+                   address (prefilled on selection) and is printed on the
+                   HOSTEL LEAVE APPLICATION (APPROVED) letter. -->
+              <div class="field" style="margin-bottom:10px">
+                <label>Address During Leave <span class="req">*</span></label>
+                <textarea id="wr-emerg-address" rows="2" placeholder="Address where the student will stay during the leave"
+                  style="width:100%;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;resize:vertical"></textarea>
+                <div style="font-size:10px;color:var(--gray-500);margin-top:4px">Auto-filled with the student's home address — edit it if they will stay elsewhere.</div>
+              </div>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                 <button class="btn btn-primary btn-sm" id="wr-emerg-submit-btn" onclick="_emergSubmit('wr','wardenAddEmergencyLeave')" style="background:#c0392b;border-color:#c0392b">🚨 Add Emergency Leave</button>
                 <span id="wr-emerg-status" style="font-size:12px"></span>
@@ -3602,6 +3611,15 @@
                 <textarea id="adm-emerg-reason" rows="2" placeholder="e.g. Family emergency — serious illness of parent"
                   style="width:100%;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;resize:vertical"></textarea>
               </div>
+              <!-- v52.21: Address During Leave — defaults to the student's home
+                   address (prefilled on selection) and is printed on the
+                   HOSTEL LEAVE APPLICATION (APPROVED) letter once approved. -->
+              <div class="field" style="margin-bottom:10px">
+                <label>Address During Leave <span class="req">*</span></label>
+                <textarea id="adm-emerg-address" rows="2" placeholder="Address where the student will stay during the leave"
+                  style="width:100%;padding:9px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;resize:vertical"></textarea>
+                <div style="font-size:10px;color:var(--gray-500);margin-top:4px">Auto-filled with the student's home address — edit it if they will stay elsewhere.</div>
+              </div>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
                 <button class="btn btn-primary btn-sm" id="adm-emerg-submit-btn" onclick="_emergSubmit('adm','adminAddEmergencyLeave')" style="background:#c0392b;border-color:#c0392b">🚨 Submit for Warden Approval</button>
                 <span id="adm-emerg-status" style="font-size:12px"></span>
@@ -3696,7 +3714,7 @@ const GAS_URL = "https://script.google.com/macros/s/AKfycbzq_QiZK6mqc1S5Z4WNCS_c
 // ─── BACKEND VERSION CHECK ──────────────────────────────────────────────────
 // Fetches the backend version on page load and displays a small status banner
 // on the Download Provisional Letter page. Helps verify the deployment is current.
-const EXPECTED_BACKEND_VERSION = 'v52.20';
+const EXPECTED_BACKEND_VERSION = 'v52.21';
 // v38.0: API key for Layer 1 security. This key is stored in the Config sheet as
 // "api_secret". It's visible in the HTML source (unavoidable in a client-side app),
 // but it stops URL-only attackers who don't have the key. Layer 2 (session tokens)
@@ -4814,12 +4832,14 @@ async function handleFile(key, minKB, maxKB) {
   // undecodable file (HEIC etc.) skips the editor and flows through unchanged.
   let file = rawFile;
   let origKB = rawFile.size / 1024;
+  let editedPhoto = false;   // v52.21: editor produced the staged image
   try {
-    const edited = await openPhotoEditor(rawFile, { key: key, label: _PE_LABELS[key] || 'Photo' });
+    const edited = await openPhotoEditor(rawFile, { key: key, label: _PE_LABELS[key] || 'Photo', minKB: minKB, maxKB: maxKB });
     if(edited === null) { input.value = ''; return; }
     if(edited !== rawFile) {
       file = edited;
       origKB = edited.size / 1024;
+      editedPhoto = true;
     }
   } catch(e) { /* editor unavailable — keep the raw file */ }
 
@@ -4903,9 +4923,13 @@ async function handleFile(key, minKB, maxKB) {
   if(fname) fname.textContent = file.name;
   // v42.0: show original→compressed size so the user understands why their big
   // camera photo was accepted.
-  if(fsize) fsize.textContent = compressed
-    ? (origKB.toFixed(0)+' KB → '+kb.toFixed(1)+' KB ✓')
-    : (kb.toFixed(1)+' KB');
+  // v52.21: edited uploads are labelled explicitly, so the user can SEE that
+  // the cropped/rotated/brightened image is what is staged for upload.
+  if(fsize) fsize.textContent = editedPhoto
+    ? ('Edited ✓ — ' + (compressed ? origKB.toFixed(0)+' KB → '+kb.toFixed(1)+' KB' : kb.toFixed(1)+' KB'))
+    : (compressed
+      ? (origKB.toFixed(0)+' KB → '+kb.toFixed(1)+' KB ✓')
+      : (kb.toFixed(1)+' KB'));
 }
 
 // v42.0: Open the file input for `key` in either CAMERA mode (mobile rear
@@ -5138,11 +5162,25 @@ function _peWireUi() {
     octx.fillStyle = '#fff'; octx.fillRect(0, 0, out.width, out.height);
     octx.drawImage(s.base, c.x, c.y, c.w, c.h, 0, 0, out.width, out.height);
     _peApplyBrightness(octx, out.width, out.height, s.bright);
+    // v52.21: fit the EDITED image to the slot's size budget HERE, using the
+    // SAME compressor handleFile runs on untouched photos. The resolved blob is
+    // the final upload candidate — handleFile receives exactly these bytes (its
+    // own compression step then sees a file already under the cap and skips),
+    // so no second pipeline stage can ever re-introduce the original content.
+    const peMin = (ctx.opts && ctx.opts.minKB) || 0;
+    const peMax = (ctx.opts && ctx.opts.maxKB) || 200;
+    const peName = ((ctx.file && ctx.file.name) || 'photo.jpg').replace(/\.[^.]+$/, '') + '_edited.jpg';
     out.toBlob(b => {
       if(!b) { ctx.resolve(ctx.file); _peCtx = null; return; }   // encode failed → original
-      b.name = ((ctx.file && ctx.file.name) || 'photo.jpg').replace(/\.[^.]+$/, '') + '_edited.jpg';
-      ctx.resolve(b);
-      _peCtx = null;
+      compressImage(b, { minKB: peMin, maxKB: peMax })
+        .then(fitted => {
+          // v52.21: compressImage resolves a real File whose .name is a
+          // read-only getter — never assign .name; rewrap in a new File.
+          const src = (fitted && fitted.size) ? fitted : b;
+          ctx.resolve(new File([src], peName, { type: src.type || 'image/jpeg', lastModified: Date.now() }));
+          _peCtx = null;
+        })
+        .catch(() => { ctx.resolve(new File([b], peName, { type: 'image/jpeg', lastModified: Date.now() })); _peCtx = null; });
     }, 'image/jpeg', 0.92);
   });
   document.getElementById('pe-cancel').addEventListener('click', () => {
@@ -5163,6 +5201,17 @@ function _peWireUi() {
 async function openPhotoEditor(file, opts) {
   _peWireUi();
   const overlay = document.getElementById('pe-overlay');
+  // v52.21: a double change event (some Android WebViews) or a Retake race can
+  // install a second session while one is still open — cancel the stale one so
+  // its handleFile call aborts cleanly and only the visible session decides.
+  if(_peCtx && !_peCtx.done) {
+    try {
+      _peCtx.done = true;
+      overlay.style.display = 'none';
+      _peCtx.resolve(null);
+    } catch(_) {}
+    _peCtx = null;
+  }
   let src = null;
   try {
     if('createImageBitmap' in window) {
@@ -13592,6 +13641,14 @@ function _emergSelect(prefix, rollFull) {
   selectedDiv.innerHTML = '<div style="background:#eef3ff;border:1px solid #c5d3f0;border-radius:var(--radius-md);padding:10px 12px;font-size:12px"><strong style="color:var(--navy)">' + (s.name||'') + '</strong> · ' + rollFull + '<br/><span style="color:var(--gray-600)">Hostel: ' + (hi.hostel||'—') + ' · Room: ' + (hi.roomNo||'—') + ' · Mobile: ' + (s.contactNo||'—') + '</span></div>';
   selectedDiv.style.display = '';
   if(formDiv) formDiv.style.display = '';
+  // v52.21: default "Address During Leave" to the student's home address
+  // (Permanent Address + district + PIN). If the cache lacks it the field
+  // stays blank and the backend fills in the address from the DB record.
+  const addrEl = document.getElementById(prefix + '-emerg-address');
+  if(addrEl) {
+    addrEl.value = [s.address || '', s.district || '', s.pin ? 'PIN ' + s.pin : '']
+      .filter(Boolean).join(', ');
+  }
 }
 
 async function _emergSubmit(prefix, action) {
@@ -13603,17 +13660,20 @@ async function _emergSubmit(prefix, action) {
   const dep = (document.getElementById(prefix + '-emerg-dep')?.value || '').trim();
   const ret = (document.getElementById(prefix + '-emerg-ret')?.value || '').trim();
   const reason = (document.getElementById(prefix + '-emerg-reason')?.value || '').trim();
+  // v52.21: Address During Leave — prefilled with the student's home address;
+  // required on the letter, so fall back to whatever the user left in place.
+  const addressDuringLeave = (document.getElementById(prefix + '-emerg-address')?.value || '').trim();
   if(!dep || !ret) { if(statusEl) statusEl.innerHTML = '<span style="color:var(--danger)">⚠ Departure and return dates are required.</span>'; return; }
   if(reason.length < 5) { if(statusEl) statusEl.innerHTML = '<span style="color:var(--danger)">⚠ Reason is required (min 5 characters).</span>'; return; }
   if(btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner spinner-dark"></span> Submitting…'; }
   if(statusEl) statusEl.innerHTML = '<span style="color:var(--gray-500)">Submitting…</span>';
   try {
-    const r = await callBackend(action, { rollFull, departureDt: dep, returnDt: ret, reason });
+    const r = await callBackend(action, { rollFull, departureDt: dep, returnDt: ret, reason, addressDuringLeave: addressDuringLeave });
     if(btn) { btn.disabled = false; btn.innerHTML = btnLabel; }
     if(r && r.success) {
       if(statusEl) statusEl.innerHTML = '<span style="color:#1a6b3c">✓ ' + (r.message || 'Done') + (r.leaveId ? ' (Ref: ' + r.leaveId + ')' : '') + '</span>';
       // Reset the form for the next entry
-      ['dep','ret','reason'].forEach(f => { const el = document.getElementById(prefix + '-emerg-' + f); if(el) el.value = ''; });
+      ['dep','ret','reason','address'].forEach(f => { const el = document.getElementById(prefix + '-emerg-' + f); if(el) el.value = ''; });
       _emergSelectedRoll[prefix] = null;
       const formDiv = document.getElementById(prefix + '-emerg-form');
       const selectedDiv = document.getElementById(prefix + '-emerg-selected');
